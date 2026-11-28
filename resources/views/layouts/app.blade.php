@@ -1101,8 +1101,8 @@ document.addEventListener('DOMContentLoaded', function () {
 @endif
 
 @if($featureSantaSleighEnabled ?? false)
-    {{-- Decorazione natalizia: in attesa di scegliere una nuova animazione da mettere qui.
-         L'interruttore in dashboard resta attivo, pronto per la prossima versione. --}}
+    {{-- Slitta Babbo Natale --}}
+    <marquee scrolldelay='100' style='position:fixed; bottom:0; right:0; z-index:1000; width:100%;'><img src='https://lh3.googleusercontent.com/-DxBG25VPAXY/TuM0d0DAXRI/AAAAAAAAVso/l_g37X9Tjok/s350/slitta-babbo-natale.gif'/></marquee>
 @endif
 
 {{-- Chatbot assistente Excursio --}}

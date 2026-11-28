@@ -1103,6 +1103,36 @@ document.addEventListener('DOMContentLoaded', function () {
 @if($featureSantaSleighEnabled ?? false)
     {{-- Slitta Babbo Natale --}}
     <marquee scrolldelay='100' style='position:fixed; bottom:0; right:0; z-index:1000; width:100%;'><img src='https://lh3.googleusercontent.com/-DxBG25VPAXY/TuM0d0DAXRI/AAAAAAAAVso/l_g37X9Tjok/s350/slitta-babbo-natale.gif'/></marquee>
+
+    {{-- Neve che cade --}}
+    <style>
+        .excursio-snow-container {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .excursio-snowflake {
+            position: absolute;
+            top: -10%;
+            color: #fff;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+            animation-name: excursioSnowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes excursioSnowfall {
+            0% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(50vh) translateX(15px); }
+            100% { transform: translateY(110vh) translateX(-15px); }
+        }
+    </style>
+    <div class="excursio-snow-container" aria-hidden="true">
+        @for ($i = 0; $i < 40; $i++)
+            <span class="excursio-snowflake" style="left: {{ rand(0, 100) }}%; font-size: {{ rand(10, 22) }}px; opacity: {{ rand(40, 90) / 100 }}; animation-duration: {{ rand(8, 18) }}s; animation-delay: -{{ rand(0, 18) }}s;">❄</span>
+        @endfor
+    </div>
 @endif
 
 {{-- Chatbot assistente Excursio --}}

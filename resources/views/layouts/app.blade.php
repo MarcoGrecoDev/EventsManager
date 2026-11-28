@@ -18,18 +18,25 @@
         .christmas-logo-frame__side {
             position: absolute;
             top: 50%;
+            height: 56px;
+            width: auto;
             transform: translateY(-50%);
-            font-size: 3rem;
         }
         .christmas-logo-frame__side--left {
-            left: 12px;
+            left: 8px;
         }
         .christmas-logo-frame__side--right {
-            right: 12px;
+            right: 8px;
+            transform: translateY(-50%) scaleX(-1);
         }
-        @media (max-width: 575.98px) {
+        @media (max-width: 767.98px) {
             .christmas-logo-frame__side {
-                font-size: 1.8rem;
+                height: 32px;
+            }
+        }
+        @media (max-width: 374.98px) {
+            .christmas-logo-frame__side {
+                height: 24px;
             }
         }
         .site-header-logo {
@@ -357,8 +364,10 @@
 <header class="site-nav-sticky">
 <div class="site-header text-center">
     @if($featureSantaSleighEnabled ?? false)
-        <span class="christmas-logo-frame__side christmas-logo-frame__side--left" aria-hidden="true">🌿</span>
-        <span class="christmas-logo-frame__side christmas-logo-frame__side--right" aria-hidden="true">🌿</span>
+        <img src="https://i.etsystatic.com/49831704/r/il/4eb8b9/8478996228/il_794xN.8478996228_81md.jpg"
+             alt="" aria-hidden="true" class="christmas-logo-frame__side christmas-logo-frame__side--left">
+        <img src="https://i.etsystatic.com/49831704/r/il/4eb8b9/8478996228/il_794xN.8478996228_81md.jpg"
+             alt="" aria-hidden="true" class="christmas-logo-frame__side christmas-logo-frame__side--right">
     @endif
     <a href="{{ route('home') }}">
         <img src="{{ asset('upload_immagini/excursio.png') }}" alt="Excursio" class="site-header-logo">

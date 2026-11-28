@@ -1100,6 +1100,61 @@ document.addEventListener('DOMContentLoaded', function () {
     <x-cookie-consent-modal :show="true" :autoShow="$cookieBannerShouldShow ?? true" :consent="$cookieConsent" />
 @endif
 
+@if($featureSantaSleighEnabled ?? false)
+    {{-- Animazione Slitta di Babbo Natale (decorazione natalizia, attivabile dalla dashboard admin) --}}
+    <style>
+        .slitta-container {
+            position: fixed;
+            top: 12%;
+            left: -350px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: voloSlitta 16s linear infinite;
+            display: flex;
+            align-items: center;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+        }
+        .slitta-contenuto {
+            font-size: 38px;
+            white-space: nowrap;
+            animation: ondeggio 2.5s ease-in-out infinite alternate;
+            position: relative;
+        }
+        .slitta-contenuto::before {
+            content: "✨";
+            font-size: 24px;
+            margin-right: 6px;
+            opacity: 0.85;
+            animation: scintillio 0.8s infinite alternate;
+        }
+        @keyframes voloSlitta {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 450px)); }
+        }
+        @keyframes ondeggio {
+            0% { transform: translateY(-10px) rotate(-2deg); }
+            100% { transform: translateY(12px) rotate(2deg); }
+        }
+        @keyframes scintillio {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+        @media (max-width: 600px) {
+            .slitta-contenuto {
+                font-size: 28px;
+            }
+            .slitta-container {
+                animation-duration: 11s;
+            }
+        }
+    </style>
+    <div class="slitta-container" aria-hidden="true">
+        <div class="slitta-contenuto" style="display: inline-block; transform: scaleX(-1);">
+            🦌🦌🦌🛷🎅
+        </div>
+    </div>
+@endif
+
 {{-- Chatbot assistente Excursio --}}
 <div id="excursio-chatbot">
     <button id="chatbot-toggle" title="Hai bisogno di aiuto?">

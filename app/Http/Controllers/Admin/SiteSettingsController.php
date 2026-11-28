@@ -12,18 +12,28 @@ class SiteSettingsController extends Controller
 {
     public function toggleFeature(Request $request, string $featureKey): RedirectResponse
     {
-        $allowed = ['mercatino', 'chat_salottino', 'albums_foto', 'chat_reply_email_users'];
-        if (! in_array($featureKey, $allowed, true)) {
+        // Default di ciascuna funzione se non è mai stata toggled prima (deve combaciare
+        // con i default usati per leggerle altrove, es. AppServiceProvider): quasi tutte
+        // partono attive, la slitta natalizia invece parte disattivata.
+        $defaults = [
+            'mercatino' => true,
+            'chat_salottino' => true,
+            'albums_foto' => true,
+            'chat_reply_email_users' => true,
+            'santa_sleigh' => false,
+        ];
+        if (! array_key_exists($featureKey, $defaults)) {
             return redirect()->route('admin.dashboard')->with('error', 'Impostazione non valida.');
         }
 
-        $new = SiteSettings::toggleBool('feature.' . $featureKey, true);
+        $new = SiteSettings::toggleBool('feature.' . $featureKey, $defaults[$featureKey]);
 
         $label = match ($featureKey) {
             'mercatino' => 'Mercatino',
             'chat_salottino' => 'Salottino chat',
             'albums_foto' => 'Album foto',
             'chat_reply_email_users' => 'Email risposta chat (utenti)',
+            'santa_sleigh' => 'Slitta di Babbo Natale',
             default => 'Funzione',
         };
 

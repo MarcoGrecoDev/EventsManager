@@ -43,10 +43,10 @@
            (su mobile restano vicine al bordo, vedi regola sopra). */
         @media (min-width: 768px) {
             .christmas-logo-frame__side--left {
-                left: 18%;
+                left: 8%;
             }
             .christmas-logo-frame__side--right {
-                right: 18%;
+                right: 8%;
             }
         }
         .site-header-logo {

@@ -18,7 +18,7 @@
         .christmas-logo-frame__side {
             position: absolute;
             top: 50%;
-            height: 56px;
+            height: 84px;
             width: auto;
             transform: translateY(-50%);
         }
@@ -31,12 +31,12 @@
         }
         @media (max-width: 767.98px) {
             .christmas-logo-frame__side {
-                height: 32px;
+                height: 48px;
             }
         }
         @media (max-width: 374.98px) {
             .christmas-logo-frame__side {
-                height: 24px;
+                height: 36px;
             }
         }
         /* PC: avvicina le foglie al titolo, circa a metà tra il bordo e il logo

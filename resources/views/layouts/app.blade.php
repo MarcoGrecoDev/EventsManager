@@ -39,6 +39,16 @@
                 height: 24px;
             }
         }
+        /* PC: avvicina le foglie al titolo, circa a metà tra il bordo e il logo
+           (su mobile restano vicine al bordo, vedi regola sopra). */
+        @media (min-width: 768px) {
+            .christmas-logo-frame__side--left {
+                left: 18%;
+            }
+            .christmas-logo-frame__side--right {
+                right: 18%;
+            }
+        }
         .site-header-logo {
             max-height: 100px;
             width: auto;

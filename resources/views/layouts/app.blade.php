@@ -13,6 +13,38 @@
         .site-header {
             background: #fff;
             padding: 6px 0;
+            position: relative;
+        }
+        .christmas-logo-frame__garland {
+            font-size: 1.1rem;
+            line-height: 1;
+            letter-spacing: 2px;
+            margin-bottom: 2px;
+        }
+        .christmas-logo-frame__garland--bottom {
+            margin-top: 2px;
+            margin-bottom: 0;
+        }
+        .christmas-logo-frame__side {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+        }
+        .christmas-logo-frame__side--left {
+            left: 8px;
+        }
+        .christmas-logo-frame__side--right {
+            right: 8px;
+        }
+        @media (max-width: 575.98px) {
+            .christmas-logo-frame__side {
+                display: none;
+            }
+            .christmas-logo-frame__garland {
+                font-size: 0.85rem;
+                letter-spacing: 1px;
+            }
         }
         .site-header-logo {
             max-height: 100px;
@@ -338,9 +370,17 @@
 <body>
 <header class="site-nav-sticky">
 <div class="site-header text-center">
+    @if(($featureSantaSleighEnabled ?? false) && request()->routeIs('home'))
+        <div class="christmas-logo-frame__garland" aria-hidden="true">🎄🔔⭐🎀⭐🔔🎄🔔⭐🎀⭐🔔🎄</div>
+        <span class="christmas-logo-frame__side christmas-logo-frame__side--left" aria-hidden="true">🎁🔔🎄</span>
+        <span class="christmas-logo-frame__side christmas-logo-frame__side--right" aria-hidden="true">🎄🔔🎁</span>
+    @endif
     <a href="{{ route('home') }}">
         <img src="{{ asset('upload_immagini/excursio.png') }}" alt="Excursio" class="site-header-logo">
     </a>
+    @if(($featureSantaSleighEnabled ?? false) && request()->routeIs('home'))
+        <div class="christmas-logo-frame__garland christmas-logo-frame__garland--bottom" aria-hidden="true">🎄🔔⭐🎀⭐🔔🎄🔔⭐🎀⭐🔔🎄</div>
+    @endif
 </div>
 <nav class="navbar navbar-dark bg-dark excursio-navbar py-1">
     <div class="container-fluid px-3 px-xl-4">

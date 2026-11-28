@@ -31,12 +31,12 @@
         }
         @media (max-width: 767.98px) {
             .christmas-logo-frame__side {
-                height: 48px;
+                height: 40px;
             }
         }
         @media (max-width: 374.98px) {
             .christmas-logo-frame__side {
-                height: 36px;
+                height: 30px;
             }
         }
         /* PC: avvicina le foglie al titolo, circa a metà tra il bordo e il logo

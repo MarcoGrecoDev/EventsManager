@@ -1100,8 +1100,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <x-cookie-consent-modal :show="true" :autoShow="$cookieBannerShouldShow ?? true" :consent="$cookieConsent" />
 @endif
 
-@if($featureSantaSleighEnabled ?? false)
-    {{-- Slitta Babbo Natale --}}
+@if(($featureSantaSleighEnabled ?? false) && request()->routeIs('home'))
+    {{-- Slitta Babbo Natale e neve: solo nella home --}}
     <marquee scrolldelay='100' style='position:fixed; bottom:0; right:0; z-index:1000; width:100%;'><img src='https://lh3.googleusercontent.com/-DxBG25VPAXY/TuM0d0DAXRI/AAAAAAAAVso/l_g37X9Tjok/s350/slitta-babbo-natale.gif'/></marquee>
 
     {{-- Neve che cade --}}

@@ -356,7 +356,7 @@
 <body>
 <header class="site-nav-sticky">
 <div class="site-header text-center">
-    @if(($featureSantaSleighEnabled ?? false) && request()->routeIs('home'))
+    @if($featureSantaSleighEnabled ?? false)
         <span class="christmas-logo-frame__side christmas-logo-frame__side--left" aria-hidden="true">🌿</span>
         <span class="christmas-logo-frame__side christmas-logo-frame__side--right" aria-hidden="true">🌿</span>
     @endif

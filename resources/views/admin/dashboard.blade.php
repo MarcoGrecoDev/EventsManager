@@ -99,6 +99,9 @@
             align-items: center;
             justify-content: flex-start;
             white-space: nowrap;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.85rem;
+            min-height: 2rem;
         }
         .admin-quick-actions-row {
             display: flex;

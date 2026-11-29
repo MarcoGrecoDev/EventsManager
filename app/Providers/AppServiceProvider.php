@@ -69,6 +69,12 @@ class AppServiceProvider extends ServiceProvider
             $view->with('voteReminderTooltipDuration', (int) SiteSettings::get('site.vote_reminder_tooltip_duration', 7));
         });
 
+        // Festone "Buon Anno": serve direttamente nella vista della home (events.index),
+        // non solo nel layout, perché il festone è nel contenuto della pagina, non nel layout.
+        View::composer('events.index', function ($view) {
+            $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
+        });
+
         // Contenuti esterni (es. Google Maps iframe).
         Blade::if('externalmedia', function () {
             $request = request();

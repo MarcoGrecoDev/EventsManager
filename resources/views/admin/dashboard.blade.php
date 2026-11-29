@@ -60,8 +60,11 @@
             margin-right: auto;
         }
         .admin-visibility-sections-box .admin-feature-toggle-form {
-            padding: 0.35rem 0.5rem;
+            padding: 0.15rem 0.5rem;
             border-radius: 0.6rem;
+        }
+        .admin-visibility-sections-box .d-grid {
+            gap: 0.35rem !important;
         }
         .admin-visibility-sections-box .form-check-label,
         .admin-visibility-sections-box small {
@@ -191,7 +194,7 @@
             border-radius: 10px;
             padding: 0.6rem 0.75rem;
             background: rgba(255, 255, 255, 0.6);
-            min-height: 3.4rem; /* stessa altezza per tutte le righe, anche se il testo va a capo */
+            min-height: 2rem; /* stessa altezza per tutte le righe, ridotta al minimo */
         }
         .admin-feature-toggle-form .form-check-input {
             border: 2px solid #000 !important;

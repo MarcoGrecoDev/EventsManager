@@ -39,22 +39,29 @@
 
 @section('sidebar_after_my_events')
     @auth
-        <div class="card border-2 border-success shadow-sm mb-3">
-            <div class="card-body p-2">
-                <div class="small fw-bold mb-2" role="button" data-bs-toggle="collapse" data-bs-target="#suggestionsBox" aria-expanded="false" aria-controls="suggestionsBox" style="cursor:pointer;">
-                    <i class="fas fa-lightbulb text-warning me-1"></i> Consigli e suggerimenti
-                </div>
-                <div class="collapse" id="suggestionsBox">
-                    <div class="small mb-2">
-                        <i class="fas fa-store me-1"></i> <i class="fas fa-lightbulb me-1"></i> Hai un locale da consigliarci o un'idea per migliorare il sito? <i class="fas fa-star text-success me-1"></i><span class="fw-semibold text-success">La tua opinione conta!</span>
+        @if($featureNewYearBannerEnabled ?? false)
+            <div class="card border-0 shadow-sm mb-3">
+                <img src="https://i.etsystatic.com/64624688/r/il/ec81da/8381231905/il_794xN.8381231905_ie8r.jpg"
+                     alt="Buon Anno 2027" class="card-img-top w-100">
+            </div>
+        @else
+            <div class="card border-2 border-success shadow-sm mb-3">
+                <div class="card-body p-2">
+                    <div class="small fw-bold mb-2" role="button" data-bs-toggle="collapse" data-bs-target="#suggestionsBox" aria-expanded="false" aria-controls="suggestionsBox" style="cursor:pointer;">
+                        <i class="fas fa-lightbulb text-warning me-1"></i> Consigli e suggerimenti
                     </div>
-                    <a href="mailto:excursio@libero.it?subject=Consigli%20e%20suggerimenti&body=Ciao%20team%20di%20Excursio,%0A%0AVorrei%20lasciarvi%20un%20feedback!%0A%0A%F0%9F%92%A1%20SUGGERIMENTI%20PER%20IL%20SITO:%0A%E2%9E%A1%EF%B8%8F%20%0A%0A%F0%9F%8D%B7%20NUOVO%20LOCALE%20DA%20CONSIGLIARE:%0A%E2%9E%A1%EF%B8%8F%20%0A%0A%E2%AD%90%20RECENSIONE%20/%20CRITICA%20LOCALE%20PROVATO:%0A%E2%9E%A1%EF%B8%8F%20%0A%0AGrazie!"
-                       class="btn btn-warning btn-sm w-100">
-                        <i class="fas fa-envelope me-1"></i> Invia consiglio
-                    </a>
+                    <div class="collapse" id="suggestionsBox">
+                        <div class="small mb-2">
+                            <i class="fas fa-store me-1"></i> <i class="fas fa-lightbulb me-1"></i> Hai un locale da consigliarci o un'idea per migliorare il sito? <i class="fas fa-star text-success me-1"></i><span class="fw-semibold text-success">La tua opinione conta!</span>
+                        </div>
+                        <a href="mailto:excursio@libero.it?subject=Consigli%20e%20suggerimenti&body=Ciao%20team%20di%20Excursio,%0A%0AVorrei%20lasciarvi%20un%20feedback!%0A%0A%F0%9F%92%A1%20SUGGERIMENTI%20PER%20IL%20SITO:%0A%E2%9E%A1%EF%B8%8F%20%0A%0A%F0%9F%8D%B7%20NUOVO%20LOCALE%20DA%20CONSIGLIARE:%0A%E2%9E%A1%EF%B8%8F%20%0A%0A%E2%AD%90%20RECENSIONE%20/%20CRITICA%20LOCALE%20PROVATO:%0A%E2%9E%A1%EF%B8%8F%20%0A%0AGrazie!"
+                           class="btn btn-warning btn-sm w-100">
+                            <i class="fas fa-envelope me-1"></i> Invia consiglio
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
+        @endif
     @endauth
 @endsection
 
@@ -90,53 +97,6 @@
 @endphp
 
 @section('content')
-    @if($featureNewYearBannerEnabled ?? false)
-        <div class="new-year-banner" aria-hidden="true">
-            <div class="new-year-banner__bunting">
-                @for ($i = 0; $i < 12; $i++)
-                    <span class="new-year-banner__flag" style="border-top-color: {{ ['#c0392b', '#1e7e34', '#d4af37', '#1565c0'][$i % 4] }};"></span>
-                @endfor
-            </div>
-            <div class="new-year-banner__text">🎉 BUON ANNO 2027 🎉</div>
-        </div>
-        <style>
-            .new-year-banner {
-                text-align: center;
-                margin: 0.5rem auto 1rem;
-            }
-            .new-year-banner__bunting {
-                display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 4px;
-                margin-bottom: 4px;
-            }
-            .new-year-banner__flag {
-                width: 0;
-                height: 0;
-                border-left: 12px solid transparent;
-                border-right: 12px solid transparent;
-                border-top: 20px solid;
-            }
-            .new-year-banner__text {
-                font-size: 1.6rem;
-                font-weight: 800;
-                color: #b8860b;
-                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-                letter-spacing: 1px;
-            }
-            @media (max-width: 575.98px) {
-                .new-year-banner__text {
-                    font-size: 1.1rem;
-                }
-                .new-year-banner__flag {
-                    border-left-width: 8px;
-                    border-right-width: 8px;
-                    border-top-width: 14px;
-                }
-            }
-        </style>
-    @endif
     @auth
         @if(auth()->user()->isAdmin())
             <div class="mb-3">

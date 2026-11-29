@@ -618,6 +618,13 @@
                 @endforeach
             </div>
 
+            @if($featureNewYearBannerEnabled ?? false)
+                <div class="text-center my-4">
+                    <img src="{{ asset('images/buon-anno-2027-decorazioni.jpg') }}"
+                         alt="Buon Anno 2027" class="img-fluid rounded shadow-sm" style="max-width: 420px;">
+                </div>
+            @endif
+
             {{-- Pagination - SOLO SE ESISTE --}}
             @if(method_exists($events, 'links'))
                 <div class="d-flex justify-content-center mt-4">

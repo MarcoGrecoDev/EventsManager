@@ -410,7 +410,7 @@
                                     <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
                                         <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_santa_sleigh" {{ ($featureSantaSleighEnabled ?? false) ? 'checked' : '' }}>
                                         <label class="form-check-label fw-semibold" for="admin_toggle_santa_sleigh">
-                                            <i class="fas fa-sleigh me-1"></i>Slitta di Babbo Natale
+                                            <i class="fas fa-sleigh me-1"></i>Slitta Natale
                                         </label>
                                     </div>
                                     @if(($featureSantaSleighEnabled ?? false))

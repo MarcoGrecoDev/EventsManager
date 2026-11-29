@@ -621,7 +621,7 @@
             @if($featureNewYearBannerEnabled ?? false)
                 <div class="text-center my-4">
                     <img src="{{ asset('images/buon-anno-2027-decorazioni.jpg') }}"
-                         alt="Buon Anno 2027" class="img-fluid rounded shadow-sm" style="max-width: 420px;">
+                         alt="Buon Anno 2027" class="img-fluid rounded shadow-sm" style="max-width: 294px;">
                 </div>
             @endif
 

@@ -41,6 +41,8 @@
     @auth
         @if($featureNewYearBannerEnabled ?? false)
             <div class="card border-0 shadow-sm mb-3">
+                <img src="https://www.lavoretticreativi.com/wp-content/uploads/2012/12/buon-anno.jpg"
+                     alt="Buon Anno" class="card-img-top w-75 mx-auto mt-2" style="width: 70%;">
                 <img src="https://i.etsystatic.com/64624688/r/il/ec81da/8381231905/il_794xN.8381231905_ie8r.jpg"
                      alt="Buon Anno 2027" class="card-img-top w-100">
             </div>

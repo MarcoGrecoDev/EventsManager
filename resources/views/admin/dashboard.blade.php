@@ -396,7 +396,7 @@
                                     <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
                                         <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_chat_reply_email_users" {{ ($featureChatReplyEmailUsersEnabled ?? true) ? 'checked' : '' }}>
                                         <label class="form-check-label fw-semibold" for="admin_toggle_chat_reply_email_users">
-                                            <i class="fas fa-envelope me-1"></i>Email risposta chat (utenti)
+                                            <i class="fas fa-envelope me-1"></i>Risposta chat utenti
                                         </label>
                                     </div>
                                     @if(($featureChatReplyEmailUsersEnabled ?? true))

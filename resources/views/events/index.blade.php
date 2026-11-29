@@ -90,7 +90,7 @@
 @endphp
 
 @section('content')
-    @if($featureSantaSleighEnabled ?? false)
+    @if($featureNewYearBannerEnabled ?? false)
         <div class="new-year-banner" aria-hidden="true">
             <div class="new-year-banner__bunting">
                 @for ($i = 0; $i < 12; $i++)

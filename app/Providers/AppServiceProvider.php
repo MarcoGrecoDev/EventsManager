@@ -53,6 +53,8 @@ class AppServiceProvider extends ServiceProvider
             $view->with('featureChatReplyEmailUsersEnabled', SiteSettings::getBool('feature.chat_reply_email_users', true));
             // Decorazione natalizia (slitta animata): disattivata di default, la attiva l'admin.
             $view->with('featureSantaSleighEnabled', SiteSettings::getBool('feature.santa_sleigh', false));
+            // Festone "Buon Anno": interruttore separato da quello natalizio.
+            $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
         });
 
         // Dashboard admin: serve mostrare lo stato dei toggle (oltre al layout).
@@ -62,6 +64,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('featureAlbumsFotoEnabled', SiteSettings::getBool('feature.albums_foto', true));
             $view->with('featureChatReplyEmailUsersEnabled', SiteSettings::getBool('feature.chat_reply_email_users', true));
             $view->with('featureSantaSleighEnabled', SiteSettings::getBool('feature.santa_sleigh', false));
+            $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
             $view->with('voteReminderTooltipEnabled', SiteSettings::getBool('feature.vote_reminder_tooltip', true));
             $view->with('voteReminderTooltipDuration', (int) SiteSettings::get('site.vote_reminder_tooltip_duration', 7));
         });

@@ -21,6 +21,7 @@ class SiteSettingsController extends Controller
             'albums_foto' => true,
             'chat_reply_email_users' => true,
             'santa_sleigh' => false,
+            'new_year_banner' => false,
         ];
         if (! array_key_exists($featureKey, $defaults)) {
             return redirect()->route('admin.dashboard')->with('error', 'Impostazione non valida.');
@@ -34,6 +35,7 @@ class SiteSettingsController extends Controller
             'albums_foto' => 'Album foto',
             'chat_reply_email_users' => 'Email risposta chat (utenti)',
             'santa_sleigh' => 'Slitta di Babbo Natale',
+            'new_year_banner' => 'Festone Buon Anno',
             default => 'Funzione',
         };
 

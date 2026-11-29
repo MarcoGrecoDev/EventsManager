@@ -90,6 +90,53 @@
 @endphp
 
 @section('content')
+    @if($featureSantaSleighEnabled ?? false)
+        <div class="new-year-banner" aria-hidden="true">
+            <div class="new-year-banner__bunting">
+                @for ($i = 0; $i < 12; $i++)
+                    <span class="new-year-banner__flag" style="border-top-color: {{ ['#c0392b', '#1e7e34', '#d4af37', '#1565c0'][$i % 4] }};"></span>
+                @endfor
+            </div>
+            <div class="new-year-banner__text">🎉 BUON ANNO 2027 🎉</div>
+        </div>
+        <style>
+            .new-year-banner {
+                text-align: center;
+                margin: 0.5rem auto 1rem;
+            }
+            .new-year-banner__bunting {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-bottom: 4px;
+            }
+            .new-year-banner__flag {
+                width: 0;
+                height: 0;
+                border-left: 12px solid transparent;
+                border-right: 12px solid transparent;
+                border-top: 20px solid;
+            }
+            .new-year-banner__text {
+                font-size: 1.6rem;
+                font-weight: 800;
+                color: #b8860b;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+                letter-spacing: 1px;
+            }
+            @media (max-width: 575.98px) {
+                .new-year-banner__text {
+                    font-size: 1.1rem;
+                }
+                .new-year-banner__flag {
+                    border-left-width: 8px;
+                    border-right-width: 8px;
+                    border-top-width: 14px;
+                }
+            }
+        </style>
+    @endif
     @auth
         @if(auth()->user()->isAdmin())
             <div class="mb-3">

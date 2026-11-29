@@ -191,6 +191,7 @@
             border-radius: 10px;
             padding: 0.6rem 0.75rem;
             background: rgba(255, 255, 255, 0.6);
+            min-height: 3.4rem; /* stessa altezza per tutte le righe, anche se il testo va a capo */
         }
         .admin-feature-toggle-form .form-check-input {
             border: 2px solid #000 !important;
@@ -410,7 +411,7 @@
                                     <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
                                         <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_santa_sleigh" {{ ($featureSantaSleighEnabled ?? false) ? 'checked' : '' }}>
                                         <label class="form-check-label fw-semibold" for="admin_toggle_santa_sleigh">
-                                            <i class="fas fa-sleigh me-1"></i>Slitta Natale
+                                            <i class="fas fa-sleigh me-1"></i>Slitta Babbo Natale
                                         </label>
                                     </div>
                                     @if(($featureSantaSleighEnabled ?? false))

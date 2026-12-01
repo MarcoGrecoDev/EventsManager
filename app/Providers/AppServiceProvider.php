@@ -65,6 +65,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('featureChatReplyEmailUsersEnabled', SiteSettings::getBool('feature.chat_reply_email_users', true));
             $view->with('featureSantaSleighEnabled', SiteSettings::getBool('feature.santa_sleigh', false));
             $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
+            $view->with('featureEpiphanyEnabled', SiteSettings::getBool('feature.epiphany', false));
             $view->with('voteReminderTooltipEnabled', SiteSettings::getBool('feature.vote_reminder_tooltip', true));
             $view->with('voteReminderTooltipDuration', (int) SiteSettings::get('site.vote_reminder_tooltip_duration', 7));
         });
@@ -73,6 +74,7 @@ class AppServiceProvider extends ServiceProvider
         // non solo nel layout, perché il festone è nel contenuto della pagina, non nel layout.
         View::composer('events.index', function ($view) {
             $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
+            $view->with('featureEpiphanyEnabled', SiteSettings::getBool('feature.epiphany', false));
         });
 
         // Contenuti esterni (es. Google Maps iframe).

@@ -442,6 +442,21 @@
                                     @endif
                                 </form>
 
+                                <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'epiphany']) }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
+                                    @csrf
+                                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                                        <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_epiphany" {{ ($featureEpiphanyEnabled ?? false) ? 'checked' : '' }}>
+                                        <label class="form-check-label fw-semibold" for="admin_toggle_epiphany">
+                                            <i class="fas fa-hat-wizard me-1"></i>Festone Epifania
+                                        </label>
+                                    </div>
+                                    @if(($featureEpiphanyEnabled ?? false))
+                                        <span class="badge bg-success">ATTIVO</span>
+                                    @else
+                                        <span class="badge bg-secondary">SPENTO</span>
+                                    @endif
+                                </form>
+
                                 <form method="POST" action="{{ route('admin.site-settings.vote-reminder-tooltip') }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
                                     @csrf
                                     <div class="form-check form-switch m-0 d-flex align-items-center gap-2">

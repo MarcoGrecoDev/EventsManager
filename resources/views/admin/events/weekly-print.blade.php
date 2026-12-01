@@ -110,9 +110,6 @@
                 <div class="event-section">
                     <h2>
                         {{ $event->title }}
-                        @if(!$event->is_active)
-                            <span class="badge bg-secondary" style="text-transform: none;">non pubblicato</span>
-                        @endif
                     </h2>
                     <div class="event-meta">
                         <i class="fas fa-clock"></i>

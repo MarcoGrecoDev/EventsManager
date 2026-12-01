@@ -250,8 +250,9 @@ class EventController extends Controller
         $weekEnd = $refDate->copy()->endOfWeek(\Illuminate\Support\Carbon::SUNDAY)->endOfDay();
 
         $events = Event::query()
-            // Niente filtro su "pubblicato": e' uno strumento solo per l'admin,
-            // deve ricordare anche gli eventi non ancora pubblicati/in bozza.
+            // Solo eventi pubblicati: quelli nascosti/non ancora pubblicati non devono
+            // comparire nel promemoria settimanale.
+            ->active()
             ->whereNotNull('dataevento')
             ->whereBetween('dataevento', [$weekStart, $weekEnd])
             ->orderBy('dataevento')

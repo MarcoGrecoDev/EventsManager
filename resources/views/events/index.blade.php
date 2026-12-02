@@ -46,6 +46,11 @@
                 <img src="https://i.etsystatic.com/64624688/r/il/ec81da/8381231905/il_794xN.8381231905_ie8r.jpg"
                      alt="Buon Anno 2027" class="card-img-top w-100">
             </div>
+        @elseif($featureEpiphanyEnabled ?? false)
+            <div class="card border-0 shadow-sm mb-3">
+                <img src="https://i.etsystatic.com/63760926/r/il/60ae4e/8914772211/il_255x319.8914772211_5zus.jpg"
+                     alt="La Befana vien di notte" class="card-img-top w-100">
+            </div>
         @else
             <div class="card border-2 border-success shadow-sm mb-3">
                 <div class="card-body p-2">

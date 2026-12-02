@@ -654,8 +654,8 @@
 
     @if($featureEpiphanyEnabled ?? false)
         <div class="text-center my-4">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQwewpD8-IC-xX-7TMzt3n07imBWCq5p7RSrHp2QpI_J_uBw3XjoJlzKwz&s=10"
-                 alt="Buona Festa della Befana" class="img-fluid rounded shadow-sm" style="max-width: 300px;">
+            <img src="https://i.pinimg.com/originals/3a/f3/98/3af398ab1719a33dc862dd02033c0f6e.gif"
+                 alt="Buona Befana" class="img-fluid rounded shadow-sm" style="max-width: 300px;">
         </div>
     @endif
 

@@ -775,9 +775,10 @@
                destra, piccola, visibile anche su smartphone. */
             .home-slideshow-row__christmas-deco {
                 position: absolute;
-                top: 0;
+                top: 50%;
                 right: 0;
-                width: 48px;
+                transform: translateY(-50%);
+                width: 72px;
                 pointer-events: none;
                 z-index: 2;
             }

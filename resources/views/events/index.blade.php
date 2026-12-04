@@ -254,12 +254,11 @@
                 <p class="home-slideshow-caption text-center small text-muted mt-2 mb-0 d-none d-md-block">
                     <i class="fas fa-images"></i> Galleria fotografica
                 </p>
-                @if($featureSantaSleighEnabled ?? false)
-                    <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                         alt="" aria-hidden="true" class="d-none d-md-block"
-                         style="position: absolute; top: -15px; right: -15px; width: 140px; max-width: 18%; pointer-events: none; z-index: 2;">
-                @endif
             </div>
+            @if($featureSantaSleighEnabled ?? false)
+                <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco d-none d-xl-block">
+            @endif
         </div>
     @endif
 
@@ -770,6 +769,18 @@
                 position: absolute;
                 top: 0;
                 width: 23%;
+                z-index: 2;
+            }
+            /* Decorazione natalizia accanto alla galleria (non sopra): nel margine a
+               destra, visibile solo quando c'e' davvero spazio libero oltre i 1200px
+               della galleria centrata, cosi' non si sovrappone mai al suo contenuto. */
+            .home-slideshow-row__christmas-deco {
+                position: absolute;
+                top: 50%;
+                right: 0;
+                transform: translateY(-50%);
+                width: 130px;
+                pointer-events: none;
                 z-index: 2;
             }
             /* Link "Accedi"/"Registrati" sopra ai box: stessa funzione dei link

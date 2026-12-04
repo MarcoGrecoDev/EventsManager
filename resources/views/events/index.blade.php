@@ -39,7 +39,12 @@
 
 @section('sidebar_after_my_events')
     @auth
-        @if($featureNewYearBannerEnabled ?? false)
+        @if($featureSantaSleighEnabled ?? false)
+            <div class="card border-0 shadow-sm mb-3">
+                <img src="https://www.artesplorando.it/wp-content/uploads/2025/12/ChatGPT-Image-11-dic-2025-11_17_01-683x1024.png"
+                     alt="Buone Feste" class="card-img-top w-100">
+            </div>
+        @elseif($featureNewYearBannerEnabled ?? false)
             <div class="card border-0 shadow-sm mb-3">
                 <img src="https://www.lavoretticreativi.com/wp-content/uploads/2012/12/buon-anno.jpg"
                      alt="Buon Anno" class="card-img-top w-75 mx-auto mt-2" style="width: 70%;">

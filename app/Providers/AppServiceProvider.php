@@ -73,6 +73,7 @@ class AppServiceProvider extends ServiceProvider
         // Festone "Buon Anno": serve direttamente nella vista della home (events.index),
         // non solo nel layout, perché il festone è nel contenuto della pagina, non nel layout.
         View::composer('events.index', function ($view) {
+            $view->with('featureSantaSleighEnabled', SiteSettings::getBool('feature.santa_sleigh', false));
             $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
             $view->with('featureEpiphanyEnabled', SiteSettings::getBool('feature.epiphany', false));
         });

@@ -254,13 +254,13 @@
                 <p class="home-slideshow-caption text-center small text-muted mt-2 mb-0 d-none d-md-block">
                     <i class="fas fa-images"></i> Galleria fotografica
                 </p>
-                @if($featureSantaSleighEnabled ?? false)
-                    <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                         alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--right">
-                    <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                         alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--left">
-                @endif
             </div>
+            @if($featureSantaSleighEnabled ?? false)
+                <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--right">
+                <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--left">
+            @endif
         </div>
     @endif
 
@@ -789,15 +789,6 @@
             .home-slideshow-row__christmas-deco--left {
                 left: 0;
                 transform: translateY(-50%) scaleX(-1);
-            }
-            /* PC: appena fuori dai bordi della galleria (non ai bordi dello schermo). */
-            @media (min-width: 768px) {
-                .home-slideshow-row__christmas-deco--right {
-                    right: -20px;
-                }
-                .home-slideshow-row__christmas-deco--left {
-                    left: -20px;
-                }
             }
             /* Link "Accedi"/"Registrati" sopra ai box: stessa funzione dei link
                omonimi nella navbar, visibili solo agli ospiti (non loggati). */

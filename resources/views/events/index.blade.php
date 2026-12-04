@@ -257,9 +257,9 @@
             </div>
             @if($featureSantaSleighEnabled ?? false)
                 <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--right">
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--right d-md-none">
                 <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--left">
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--left d-md-none">
             @endif
         </div>
     @endif

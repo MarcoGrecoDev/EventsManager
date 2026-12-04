@@ -257,7 +257,7 @@
             </div>
             @if($featureSantaSleighEnabled ?? false)
                 <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco d-none d-xl-block">
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco">
             @endif
         </div>
     @endif
@@ -771,15 +771,13 @@
                 width: 23%;
                 z-index: 2;
             }
-            /* Decorazione natalizia accanto alla galleria (non sopra): nel margine a
-               destra, visibile solo quando c'e' davvero spazio libero oltre i 1200px
-               della galleria centrata, cosi' non si sovrappone mai al suo contenuto. */
+            /* Decorazione natalizia accanto alla galleria (non sopra): angolo in alto a
+               destra, piccola, visibile anche su smartphone. */
             .home-slideshow-row__christmas-deco {
                 position: absolute;
-                top: 50%;
+                top: 0;
                 right: 0;
-                transform: translateY(-50%);
-                width: 130px;
+                width: 48px;
                 pointer-events: none;
                 z-index: 2;
             }

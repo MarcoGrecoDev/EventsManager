@@ -257,7 +257,9 @@
             </div>
             @if($featureSantaSleighEnabled ?? false)
                 <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
-                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco">
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--right">
+                <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
+                     alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--left">
             @endif
         </div>
     @endif
@@ -776,11 +778,17 @@
             .home-slideshow-row__christmas-deco {
                 position: absolute;
                 top: 50%;
-                right: 0;
-                transform: translateY(-50%);
                 width: 60px;
                 pointer-events: none;
                 z-index: 2;
+            }
+            .home-slideshow-row__christmas-deco--right {
+                right: 0;
+                transform: translateY(-50%);
+            }
+            .home-slideshow-row__christmas-deco--left {
+                left: 0;
+                transform: translateY(-50%) scaleX(-1);
             }
             /* Link "Accedi"/"Registrati" sopra ai box: stessa funzione dei link
                omonimi nella navbar, visibili solo agli ospiti (non loggati). */

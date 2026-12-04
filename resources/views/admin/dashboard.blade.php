@@ -412,6 +412,35 @@
                                     @endif
                                 </form>
 
+                                <form method="POST" action="{{ route('admin.site-settings.vote-reminder-tooltip') }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                    @csrf
+                                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="admin_toggle_vote_reminder" name="enabled" value="1" {{ ($voteReminderTooltipEnabled ?? true) ? 'checked' : '' }}>
+                                        <label class="form-check-label fw-semibold" for="admin_toggle_vote_reminder"
+                                               data-hint="Quando un utente clicca «Iscrivimi» a un evento, prima di registrare l'iscrizione compare per qualche secondo un messaggio che gli ricorda che, a evento concluso, potrà votarlo. Se spegni l'interruttore, l'iscrizione avviene subito senza mostrare nessun messaggio.">
+                                            <i class="fas fa-star me-1"></i>Promemoria voto su «Iscrivimi»
+                                        </label>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <label for="admin_vote_reminder_duration" class="small text-muted mb-0">Durata (sec)</label>
+                                        <input type="number" class="form-control form-control-sm" style="width: 70px;"
+                                               id="admin_vote_reminder_duration" name="duration_seconds"
+                                               min="1" max="60" value="{{ $voteReminderTooltipDuration ?? 7 }}">
+                                        <button type="submit" class="btn btn-sm btn-success">Salva</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="p-3 border rounded-3 bg-light admin-visibility-sections-box mt-3">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                <div class="fw-semibold">
+                                    <i class="fas fa-snowflake text-info me-1"></i>Decorazioni stagionali
+                                </div>
+                                <small class="text-muted">Festività: attivale solo quando serve.</small>
+                            </div>
+
+                            <div class="d-grid gap-2">
                                 <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'santa_sleigh']) }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
                                     @csrf
                                     <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
@@ -455,24 +484,6 @@
                                     @else
                                         <span class="badge bg-secondary">SPENTO</span>
                                     @endif
-                                </form>
-
-                                <form method="POST" action="{{ route('admin.site-settings.vote-reminder-tooltip') }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
-                                    @csrf
-                                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
-                                        <input class="form-check-input" type="checkbox" role="switch" id="admin_toggle_vote_reminder" name="enabled" value="1" {{ ($voteReminderTooltipEnabled ?? true) ? 'checked' : '' }}>
-                                        <label class="form-check-label fw-semibold" for="admin_toggle_vote_reminder"
-                                               data-hint="Quando un utente clicca «Iscrivimi» a un evento, prima di registrare l'iscrizione compare per qualche secondo un messaggio che gli ricorda che, a evento concluso, potrà votarlo. Se spegni l'interruttore, l'iscrizione avviene subito senza mostrare nessun messaggio.">
-                                            <i class="fas fa-star me-1"></i>Promemoria voto su «Iscrivimi»
-                                        </label>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <label for="admin_vote_reminder_duration" class="small text-muted mb-0">Durata (sec)</label>
-                                        <input type="number" class="form-control form-control-sm" style="width: 70px;"
-                                               id="admin_vote_reminder_duration" name="duration_seconds"
-                                               min="1" max="60" value="{{ $voteReminderTooltipDuration ?? 7 }}">
-                                        <button type="submit" class="btn btn-sm btn-success">Salva</button>
-                                    </div>
                                 </form>
                             </div>
                         </div>

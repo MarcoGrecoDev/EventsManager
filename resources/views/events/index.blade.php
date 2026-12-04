@@ -778,7 +778,7 @@
                 top: 50%;
                 right: 0;
                 transform: translateY(-50%);
-                width: 100px;
+                width: 60px;
                 pointer-events: none;
                 z-index: 2;
             }

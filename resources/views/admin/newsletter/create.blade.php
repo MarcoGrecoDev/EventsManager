@@ -152,9 +152,14 @@
                                     <p id="newsGroupsEmptyHint" class="small text-warning mb-0 d-none">Nessun iscritto con email: non ci sono gruppi.</p>
 
                                     <div class="mt-3 pt-2 border-top">
-                                        <button type="button" class="btn btn-secondary btn-sm mb-2" id="previewRecipientsBtn">
-                                            <i class="fas fa-list"></i> Mostra elenco destinatari
+                                        <button type="button" class="btn btn-secondary btn-sm mb-1" id="previewRecipientsBtn">
+                                            <i class="fas fa-list"></i> Mostra elenco dei gruppi spuntati sopra
                                         </button>
+                                        <small class="text-muted d-block">
+                                            Diverso dal pulsante "Destinatari" di ogni singolo gruppo: questo mostra
+                                            insieme solo i gruppi con la casella spuntata qui sopra (vuoto se non ne
+                                            hai spuntato nessuno).
+                                        </small>
                                     </div>
                                 </div>
                             </div>
@@ -577,8 +582,8 @@
                     '<span class="text-muted">(pos. ' + from + '–' + to + ', ' + cnt + ' ut.)</span></label>' +
                     '</div>' +
                     '<button type="button" class="btn btn-outline-secondary btn-sm news-group-preview-btn" data-group="' + i + '" data-total="' + cnt + '" ' +
-                    'title="Elenco nomi ed email che riceveranno il messaggio in questo gruppo">' +
-                    '<i class="fas fa-users me-1"></i>Destinatari</button>' +
+                    'title="Elenco nomi ed email di QUESTO gruppo (funziona anche senza spuntare la casella)">' +
+                    '<i class="fas fa-users me-1"></i>Chi c\'è in questo gruppo</button>' +
                     '<span class="badge bg-primary news-group-dest-count d-none" data-group="' + i + '" title="Destinatari effettivi dopo esclusioni manuali"></span>';
                 area.appendChild(wrap);
                 var cb = wrap.querySelector('input');

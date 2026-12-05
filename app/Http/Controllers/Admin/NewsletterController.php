@@ -491,6 +491,11 @@ class NewsletterController extends Controller
 
         $q = User::nonAdmin();
         self::applyNewsletterTargetFilter($q, $target, (int) $request->input('low_participation_threshold', 2));
+        // "low_participation" aggiunge già withCount('events') al suo interno (per il filtro
+        // "meno di X eventi"): evitiamo di richiederlo due volte.
+        if ($target !== 'low_participation') {
+            $q->withCount('events');
+        }
 
         $allBase = $q
             ->whereNotNull('email')
@@ -520,6 +525,7 @@ class NewsletterController extends Controller
                 'name' => $u->nome,
                 'email' => $u->email,
                 'nickname' => $u->username,
+                'events_count' => (int) ($u->events_count ?? 0),
             ];
         })->values();
 
@@ -591,6 +597,9 @@ class NewsletterController extends Controller
 
             $q = User::nonAdmin();
             self::applyNewsletterTargetFilter($q, $target, $lowParticipationThreshold);
+            if ($target !== 'low_participation') {
+                $q->withCount('events');
+            }
 
             $allBase = $q
                 ->whereNotNull('email')
@@ -623,14 +632,17 @@ class NewsletterController extends Controller
             switch ($target) {
                 case 'selected':
                     $ids = $validated['selected_users'] ?? [];
-                    $q->whereIn('userID', $ids);
+                    $q->whereIn('userID', $ids)->withCount('events');
                     break;
                 case 'selected_news':
                     $ids = $validated['selected_users'] ?? [];
-                    $q->where('abilitato', 1)->where('invia', true)->whereIn('userID', $ids);
+                    $q->where('abilitato', 1)->where('invia', true)->whereIn('userID', $ids)->withCount('events');
                     break;
                 default:
                     self::applyNewsletterTargetFilter($q, $target, $lowParticipationThreshold);
+                    if ($target !== 'low_participation') {
+                        $q->withCount('events');
+                    }
                     break;
             }
 
@@ -658,6 +670,7 @@ class NewsletterController extends Controller
                 'name' => (string) ($u->nome ?? ''),
                 'nickname' => (string) ($u->username ?? ''),
                 'email' => (string) ($u->email ?? ''),
+                'events_count' => (int) ($u->events_count ?? 0),
             ];
         });
 

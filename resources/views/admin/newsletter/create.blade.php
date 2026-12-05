@@ -702,15 +702,18 @@
                         var nick = u.nickname ? ' <span class="text-muted">(' + escapeHtmlNews(u.nickname) + ')</span>' : '';
                         var em = u.email || '';
                         var cbId = 'news_rec_inc_' + uid;
+                        var ev = parseInt(u.events_count, 10);
+                        if (isNaN(ev)) ev = 0;
                         return '<tr><td class="align-middle text-center" style="width:2.5rem">' +
                             '<input type="checkbox" class="form-check-input news-recipient-include" id="' + cbId + '" ' +
                             'data-user-id="' + uid + '" ' + (included ? 'checked' : '') + ' title="Includi nell’invio">' +
                             '</td><td><label class="mb-0 small" for="' + cbId + '">' + escapeHtmlNews(u.name) + nick + '</label></td>' +
-                            '<td><a href="mailto:' + encodeURIComponent(em) + '">' + escapeHtmlNews(em) + '</a></td></tr>';
+                            '<td><a href="mailto:' + encodeURIComponent(em) + '">' + escapeHtmlNews(em) + '</a></td>' +
+                            '<td class="text-center">' + ev + '</td></tr>';
                     }).join('');
                     bodyEl.innerHTML =
                         '<div class="table-responsive"><table class="table table-sm table-striped mb-0">' +
-                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th></tr></thead><tbody>' +
+                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th><th class="text-center">Eventi</th></tr></thead><tbody>' +
                         rows + '</tbody></table></div>';
                 })
                 .catch(function () {
@@ -835,6 +838,8 @@
                         var nick = u.nickname ? ' <span class="text-muted">(' + escapeHtmlSimple(u.nickname) + ')</span>' : '';
                         var em = escapeHtmlSimple(u.email || '');
                         var cbId = 'nl_prev_inc_' + uid;
+                        var ev = parseInt(u.events_count, 10);
+                        if (isNaN(ev)) ev = 0;
                         return '<tr>' +
                             '<td class="align-middle text-center" style="width:2.5rem">' +
                             '<input type="checkbox" class="form-check-input nl-preview-include" id="' + cbId + '" ' +
@@ -842,11 +847,12 @@
                             '</td>' +
                             '<td><label class="mb-0 small" for="' + cbId + '">' + name + nick + '</label></td>' +
                             '<td><a href="mailto:' + encodeURIComponent(u.email || '') + '">' + em + '</a></td>' +
+                            '<td class="text-center">' + ev + '</td>' +
                             '</tr>';
                     }).join('');
                     bodyEl.innerHTML =
                         '<div class="table-responsive"><table class="table table-sm table-striped mb-0">' +
-                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th></tr></thead><tbody>' +
+                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th><th class="text-center">Eventi</th></tr></thead><tbody>' +
                         rows + '</tbody></table></div>';
                 })
                 .catch(function () {

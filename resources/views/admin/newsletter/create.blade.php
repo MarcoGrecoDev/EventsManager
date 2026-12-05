@@ -340,7 +340,7 @@
     </div>
 
     <div class="modal fade" id="newsGroupRecipientsModal" tabindex="-1" aria-labelledby="newsGroupRecipientsModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="newsGroupRecipientsModalLabel">Destinatari del gruppo</h5>
@@ -361,7 +361,7 @@
     </div>
 
     <div class="modal fade" id="newsletterPreviewRecipientsModal" tabindex="-1" aria-labelledby="newsletterPreviewRecipientsModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="newsletterPreviewRecipientsModalLabel">Elenco destinatari</h5>

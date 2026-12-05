@@ -709,11 +709,11 @@
                             'data-user-id="' + uid + '" ' + (included ? 'checked' : '') + ' title="Includi nell’invio">' +
                             '</td><td><label class="mb-0 small" for="' + cbId + '">' + escapeHtmlNews(u.name) + nick + '</label></td>' +
                             '<td><a href="mailto:' + encodeURIComponent(em) + '">' + escapeHtmlNews(em) + '</a></td>' +
-                            '<td class="text-center">' + ev + '</td></tr>';
+                            '<td class="text-center" style="width:4.5rem; white-space:nowrap;">' + ev + '</td></tr>';
                     }).join('');
                     bodyEl.innerHTML =
                         '<div class="table-responsive"><table class="table table-sm table-striped mb-0">' +
-                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th><th class="text-center">Eventi</th></tr></thead><tbody>' +
+                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th><th class="text-center" style="width:4.5rem; white-space:nowrap;">Eventi</th></tr></thead><tbody>' +
                         rows + '</tbody></table></div>';
                 })
                 .catch(function () {
@@ -847,12 +847,12 @@
                             '</td>' +
                             '<td><label class="mb-0 small" for="' + cbId + '">' + name + nick + '</label></td>' +
                             '<td><a href="mailto:' + encodeURIComponent(u.email || '') + '">' + em + '</a></td>' +
-                            '<td class="text-center">' + ev + '</td>' +
+                            '<td class="text-center" style="width:4.5rem; white-space:nowrap;">' + ev + '</td>' +
                             '</tr>';
                     }).join('');
                     bodyEl.innerHTML =
                         '<div class="table-responsive"><table class="table table-sm table-striped mb-0">' +
-                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th><th class="text-center">Eventi</th></tr></thead><tbody>' +
+                        '<thead><tr><th class="text-center small">Includi</th><th>Nome</th><th>Email</th><th class="text-center" style="width:4.5rem; white-space:nowrap;">Eventi</th></tr></thead><tbody>' +
                         rows + '</tbody></table></div>';
                 })
                 .catch(function () {

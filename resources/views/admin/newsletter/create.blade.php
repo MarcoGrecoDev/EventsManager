@@ -55,8 +55,17 @@
                                     <option value="participants" style="color:#b88400; font-weight:800;">Solo utenti che partecipano ad eventi</option>
                                     <option value="never_participated" style="color:#6f42c1; font-weight:800;">Solo utenti che non hanno mai partecipato ad eventi</option>
                                     <option value="pending" style="color:#fd7e14; font-weight:800;">Solo utenti in attesa di approvazione</option>
-                                    <option value="low_participation" style="color:#20c997; font-weight:800;">Attivati con meno di 2 eventi</option>
+                                    <option value="low_participation" style="color:#20c997; font-weight:800;">Attivati con poche partecipazioni (soglia a scelta)</option>
                                 </select>
+                            </div>
+
+                            <div class="mb-3 d-none" id="lowParticipationThresholdWrap">
+                                <label for="low_participation_threshold" class="form-label small mb-1">
+                                    Attivati con <strong>meno di</strong> quanti eventi?
+                                </label>
+                                <input type="number" class="form-control form-control-sm w-auto"
+                                       id="low_participation_threshold" name="low_participation_threshold"
+                                       value="2" min="1" max="50" step="1">
                             </div>
 
                             <div class="mb-3 border rounded p-3 bg-light" id="newsGroupPanel">
@@ -532,8 +541,33 @@
         function refreshNewsGroupsCheckboxes() {
             var selTargetEl = document.getElementById('target');
             var v = selTargetEl ? (selTargetEl.value || 'news') : 'news';
+
+            if (v === 'low_participation') {
+                var thEl = document.getElementById('low_participation_threshold');
+                var threshold = thEl ? (parseInt(thEl.value, 10) || 2) : 2;
+                fetch(window.NEWSLETTER_PREVIEW_RECIPIENTS_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').getAttribute('content') : ''
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ target: 'low_participation', news_send: 'all', low_participation_threshold: threshold })
+                })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { renderNewsGroupsArea(parseInt(d && d.total, 10) || 0); })
+                    .catch(function () { renderNewsGroupsArea(0); });
+                return;
+            }
+
             var totals = window.TARGET_EMAIL_TOTALS || {};
             var total = parseInt(totals[v] || 0, 10) || 0;
+            renderNewsGroupsArea(total);
+        }
+
+        function renderNewsGroupsArea(total) {
             var sizeInput = document.getElementById('news_group_size');
             var area = document.getElementById('newsGroupsCheckboxArea');
             var summary = document.getElementById('newsGroupSummary');
@@ -628,6 +662,10 @@
             url.searchParams.set('target', t);
             url.searchParams.set('group', String(groupIndex));
             url.searchParams.set('news_group_size', String(size));
+            if (t === 'low_participation') {
+                var thEl = document.getElementById('low_participation_threshold');
+                url.searchParams.set('low_participation_threshold', String(thEl ? (parseInt(thEl.value, 10) || 2) : 2));
+            }
 
             fetch(url.toString(), {
                 headers: {
@@ -696,6 +734,11 @@
                 target: target
             };
 
+            if (target === 'low_participation') {
+                var thEl = document.getElementById('low_participation_threshold');
+                payload.low_participation_threshold = thEl ? (parseInt(thEl.value, 10) || 2) : 2;
+            }
+
             // manual excludes (sempre, per qualunque target)
             var exAll = [];
             Object.keys(window.NEWSLETTER_EXCLUDED_IDS || {}).forEach(function (k) {
@@ -740,7 +783,7 @@
                         case 'participants': return 'Partecipanti ad eventi';
                         case 'never_participated': return 'Mai partecipato ad eventi';
                         case 'pending': return 'In attesa di approvazione';
-                        case 'low_participation': return 'Attivati con meno di 2 eventi';
+                        case 'low_participation': return 'Attivati con meno di ' + (payload.low_participation_threshold || 2) + ' eventi';
                         case 'news': return 'Attivi con News (attiva)';
                         default: return 'Destinatari newsletter';
                     }
@@ -818,6 +861,10 @@
             const newsPanel = document.getElementById('newsGroupPanel');
             if (userSelection) {
                 userSelection.style.display = 'none';
+            }
+            const lowPartWrap = document.getElementById('lowParticipationThresholdWrap');
+            if (lowPartWrap) {
+                lowPartWrap.classList.toggle('d-none', target !== 'low_participation');
             }
             var listAll = document.getElementById('usersList');
             var listNews = document.getElementById('usersListNews');
@@ -1023,7 +1070,11 @@
                     message = '<span><i class="fas fa-clock"></i> Solo utenti in attesa' + groupsExtra + '</span>';
                     break;
                 case 'low_participation':
-                    message = '<span><i class="fas fa-calendar-minus"></i> Attivati con meno di 2 eventi' + groupsExtra + '</span>';
+                    {
+                        var lpThEl = document.getElementById('low_participation_threshold');
+                        var lpTh = lpThEl ? (parseInt(lpThEl.value, 10) || 2) : 2;
+                        message = '<span><i class="fas fa-calendar-minus"></i> Attivati con meno di ' + lpTh + ' eventi' + groupsExtra + '</span>';
+                    }
                     break;
             }
 
@@ -1068,6 +1119,14 @@
                 updateSelectionPreview();
             });
             newsGroupSizeEl.addEventListener('change', function () {
+                refreshNewsGroupsCheckboxes();
+                updateSelectionPreview();
+            });
+        }
+
+        var lowParticipationThresholdEl = document.getElementById('low_participation_threshold');
+        if (lowParticipationThresholdEl) {
+            lowParticipationThresholdEl.addEventListener('change', function () {
                 refreshNewsGroupsCheckboxes();
                 updateSelectionPreview();
             });

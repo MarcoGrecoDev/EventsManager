@@ -32,7 +32,7 @@ class NewsletterController extends Controller
     /**
      * Filtro utenti non-admin in base al target (escluso "all": nessun filtro aggiuntivo).
      */
-    private static function applyNewsletterTargetFilter($query, string $target): void
+    private static function applyNewsletterTargetFilter($query, string $target, int $lowParticipationThreshold = 2): void
     {
         switch ($target) {
             case 'approved':
@@ -53,7 +53,7 @@ class NewsletterController extends Controller
             case 'low_participation':
                 $query->where('abilitato', 1)
                     ->withCount('events')
-                    ->having('events_count', '<', 2);
+                    ->having('events_count', '<', $lowParticipationThreshold);
                 break;
             case 'news':
                 $query->where('abilitato', 1)->where('invia', true);
@@ -278,6 +278,7 @@ class NewsletterController extends Controller
             'exclude_newsletter_users' => 'nullable|array|max:500',
             'exclude_newsletter_users.*' => 'integer|exists:utente,userID',
             'newsletter_test_send_to_receipt_admin' => 'nullable|in:0,1',
+            'low_participation_threshold' => 'nullable|integer|min:1|max:50',
         ];
 
         if ($request->input('news_send') === 'groups') {
@@ -324,7 +325,7 @@ class NewsletterController extends Controller
                 }
 
                 $baseQ = User::nonAdmin();
-                self::applyNewsletterTargetFilter($baseQ, (string) $request->target);
+                self::applyNewsletterTargetFilter($baseQ, (string) $request->target, (int) $request->input('low_participation_threshold', 2));
 
                 $allBase = $baseQ
                     ->whereNotNull('email')
@@ -366,7 +367,7 @@ class NewsletterController extends Controller
             return back()->withErrors(['news_send' => 'Seleziona i gruppi da inviare.']);
         } else {
             $usersQuery = User::nonAdmin();
-            self::applyNewsletterTargetFilter($usersQuery, (string) $request->target);
+            self::applyNewsletterTargetFilter($usersQuery, (string) $request->target, (int) $request->input('low_participation_threshold', 2));
 
             $users = $usersQuery
                 ->whereNotNull('email')
@@ -481,6 +482,7 @@ class NewsletterController extends Controller
             'target' => ['required', Rule::in(self::NEWSLETTER_TARGET_VALUES)],
             'group' => 'required|integer|min:1',
             'news_group_size' => 'required|integer|min:20|max:300',
+            'low_participation_threshold' => 'nullable|integer|min:1|max:50',
         ]);
 
         $chunkSize = max(20, min(300, (int) $request->input('news_group_size')));
@@ -488,7 +490,7 @@ class NewsletterController extends Controller
         $target = (string) $request->input('target');
 
         $q = User::nonAdmin();
-        self::applyNewsletterTargetFilter($q, $target);
+        self::applyNewsletterTargetFilter($q, $target, (int) $request->input('low_participation_threshold', 2));
 
         $allBase = $q
             ->whereNotNull('email')
@@ -574,9 +576,11 @@ class NewsletterController extends Controller
             'news_groups.*' => ['integer', 'min:1'],
             'exclude_newsletter_users' => ['nullable', 'array'],
             'exclude_newsletter_users.*' => ['integer', Rule::exists('utente', 'userID')],
+            'low_participation_threshold' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
         $target = $validated['target'];
+        $lowParticipationThreshold = (int) ($validated['low_participation_threshold'] ?? 2);
         $users = collect();
 
         if (($validated['news_send'] ?? 'all') === 'groups') {
@@ -586,7 +590,7 @@ class NewsletterController extends Controller
             sort($groupNums);
 
             $q = User::nonAdmin();
-            self::applyNewsletterTargetFilter($q, $target);
+            self::applyNewsletterTargetFilter($q, $target, $lowParticipationThreshold);
 
             $allBase = $q
                 ->whereNotNull('email')
@@ -626,7 +630,7 @@ class NewsletterController extends Controller
                     $q->where('abilitato', 1)->where('invia', true)->whereIn('userID', $ids);
                     break;
                 default:
-                    self::applyNewsletterTargetFilter($q, $target);
+                    self::applyNewsletterTargetFilter($q, $target, $lowParticipationThreshold);
                     break;
             }
 
@@ -666,7 +670,7 @@ class NewsletterController extends Controller
                 'participants' => 'Solo utenti che partecipano ad eventi',
                 'never_participated' => 'Solo utenti che non hanno mai partecipato ad eventi',
                 'pending' => 'Solo utenti in attesa di approvazione',
-                'low_participation' => 'Solo utenti attivati con meno di 2 eventi',
+                'low_participation' => 'Solo utenti attivati con meno di '.$lowParticipationThreshold.' eventi',
                 'news' => 'Attivi con News (attiva)',
                 'selected' => 'Seleziona utenti specifici',
                 'selected_news' => 'Seleziona Utenti Newsletter Attiva',

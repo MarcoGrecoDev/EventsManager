@@ -784,11 +784,11 @@
                 z-index: 2;
             }
             .home-slideshow-row__christmas-deco--right {
-                right: 0;
+                right: -18px;
                 transform: translateY(-50%);
             }
             .home-slideshow-row__christmas-deco--left {
-                left: 0;
+                left: -18px;
                 transform: translateY(-50%) scaleX(-1);
             }
             /* Link "Accedi"/"Registrati" sopra ai box: stessa funzione dei link

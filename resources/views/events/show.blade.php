@@ -1194,7 +1194,7 @@
                                                                     <button type="submit" class="btn btn-sm btn-outline-danger"
                                                                             title="Con il meno togli amico"
                                                                             aria-label="Con il meno togli amico">
-                                                                        <i class="fas fa-user-minus" aria-hidden="true"></i>
+                                                                        <i class="fas fa-user-minus" aria-hidden="true"></i> Togli amico
                                                                     </button>
                                                                 </form>
                                                             </div>
@@ -1750,7 +1750,7 @@
                                                                     <button type="submit" class="btn btn-sm btn-outline-danger"
                                                                             title="Con il meno togli amico"
                                                                             aria-label="Con il meno togli amico">
-                                                                        <i class="fas fa-user-minus" aria-hidden="true"></i>
+                                                                        <i class="fas fa-user-minus" aria-hidden="true"></i> Togli amico
                                                                     </button>
                                                                 </form>
                                                             </div>

@@ -779,16 +779,16 @@
             .home-slideshow-row__christmas-deco {
                 position: absolute;
                 top: 50%;
-                width: 60px;
+                width: 46px;
                 pointer-events: none;
                 z-index: 2;
             }
             .home-slideshow-row__christmas-deco--right {
-                right: -18px;
+                right: -30px;
                 transform: translateY(-50%);
             }
             .home-slideshow-row__christmas-deco--left {
-                left: -18px;
+                left: -30px;
                 transform: translateY(-50%) scaleX(-1);
             }
             /* Link "Accedi"/"Registrati" sopra ai box: stessa funzione dei link

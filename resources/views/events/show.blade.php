@@ -1192,6 +1192,7 @@
                                                                     @csrf
                                                                     <input type="hidden" name="guest_index" value="{{ $gi }}">
                                                                     <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                                            style="padding: 0.1rem 0.35rem; font-size: 0.7rem; line-height: 1.1;"
                                                                             title="Con il meno togli amico"
                                                                             aria-label="Con il meno togli amico">
                                                                         <i class="fas fa-user-minus" aria-hidden="true"></i> Togli amico
@@ -1748,6 +1749,7 @@
                                                                     @csrf
                                                                     <input type="hidden" name="guest_index" value="{{ $gi }}">
                                                                     <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                                            style="padding: 0.1rem 0.35rem; font-size: 0.7rem; line-height: 1.1;"
                                                                             title="Con il meno togli amico"
                                                                             aria-label="Con il meno togli amico">
                                                                         <i class="fas fa-user-minus" aria-hidden="true"></i> Togli amico

@@ -255,17 +255,17 @@
                     <i class="fas fa-images"></i> Galleria fotografica
                 </p>
             </div>
+        </div>
+    @endif
+
+    <div class="container">
+        <div class="text-center mb-2" style="position: relative;">
             @if($featureSantaSleighEnabled ?? false)
                 <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
                      alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--right d-md-none">
                 <img src="https://i.etsystatic.com/47613973/r/il/536ec5/6410030723/il_794xN.6410030723_5ioz.jpg"
                      alt="" aria-hidden="true" class="home-slideshow-row__christmas-deco home-slideshow-row__christmas-deco--left d-md-none">
             @endif
-        </div>
-    @endif
-
-    <div class="container">
-        <div class="text-center mb-2">
             <h2 class="mb-0 text-uppercase title-algerian">Eventi in programma</h2>
             @auth
                 @if(auth()->user()->isAdmin())
@@ -773,8 +773,9 @@
                 width: 23%;
                 z-index: 2;
             }
-            /* Decorazione natalizia accanto alla galleria (non sopra): angolo in alto a
-               destra, piccola, visibile anche su smartphone. */
+            /* Decorazione natalizia ai lati del titolo "Eventi in programma" (solo
+               smartphone): prima si sovrapponeva ai box "Utenti online"/"Ultimi
+               accessi" quando era dentro la riga della galleria. */
             .home-slideshow-row__christmas-deco {
                 position: absolute;
                 top: 50%;

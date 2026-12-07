@@ -438,5 +438,15 @@
     "keywords": ["dati registrazione visibili", "chi vede i miei dati", "cosa vedono gli altri di me", "dati privati", "miei dati sono visibili", "informazioni visibili profilo", "visibilità dati", "dati non visibili", "email visibile", "telefono visibile", "indirizzo visibile", "data di nascita visibile", "cognome visibile", "residenza visibile"],
     "question": "I miei dati di registrazione sono visibili agli altri utenti?",
     "answer": "No: i dati che fornisci in fase di registrazione non sono visibili agli altri utenti. Gli unici dati visibili dagli altri utenti sono: nome di battesimo, sesso, nickname e descrizione. Tutte le altre informazioni (ad esempio cognome, email, telefono, data di nascita, residenza) restano private e non vengono mostrate a nessun altro membro della community."
+  },
+  {
+    "keywords": ["aggiungere amico evento", "portare amico non registrato", "porta un amico", "inserire amico evento", "amico non iscritto", "ospite non registrato", "aggiungi ospite", "come porto un amico", "invitare amico non registrato"],
+    "question": "Come aggiungo un amico non registrato a un evento?",
+    "answer": "Dopo esserti iscritto all'evento, nella sua pagina troverai il pulsante «Porta un amico» (icona con il «+»). Cliccandolo si aggiunge una riga vuota nell'elenco: scrivi il nome del tuo amico nel campo «Nominativo» che compare e clicca «Salva» per confermarlo. Puoi ripetere l'operazione per aggiungere più amici, fino al numero massimo consentito per quell'evento (indicato nella pagina). L'amico non deve essere registrato sul sito: basta il suo nome."
+  },
+  {
+    "keywords": ["togliere amico evento", "rimuovere amico aggiunto", "cancellare ospite", "eliminare amico evento", "togli amico", "come rimuovo l'ospite", "annullare amico portato", "cancellare amico portato"],
+    "question": "Come tolgo un amico che ho aggiunto a un evento?",
+    "answer": "Nell'elenco degli iscritti, accanto al nome dell'amico che hai portato, trovi un pulsante con l'icona «meno» e la scritta «Togli amico». Cliccalo: ti verrà chiesta conferma e, una volta confermato, l'amico verrà rimosso dall'elenco e il posto si libererà. Puoi togliere solo gli amici che hai aggiunto tu."
   }
 ]

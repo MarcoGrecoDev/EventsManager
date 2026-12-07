@@ -1048,6 +1048,8 @@
                                         $hasGuests = $participant->pivot->amici > 0;
                                         $ospitiEntries = \App\Support\OspitiGuestStore::decode($participant->pivot->ospiti_inseriti_il ?? null);
                                         $showGuestRows = $hasGuests && ($canSeeList || $currentUserIsParticipant);
+                                        $canOrganizerRemoveGuest = auth()->check() && !$currentUserIsParticipant
+                                            && (auth()->user()->isAdmin() || (int) $event->id_organizzatore === (int) auth()->id());
                                     @endphp
 
                                     <div class="mb-2" id="participant-mobile-{{ $participant->getKey() }}">
@@ -1201,12 +1203,27 @@
                                                             </div>
                                                         @endif
                                                     @else
-                                                        <span class="small text-muted">
-                                                            <i class="fas fa-user" style="color:#8B4513;"></i>
-                                                            <span class="{{ $gNome !== '' ? 'fw-semibold' : '' }}" style="color:#8B4513;">
-                                                                {{ $gNome !== '' ? $gNome : 'Ospite' }} /A. {{ $participant->nickname }}
+                                                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                            <span class="small text-muted">
+                                                                <i class="fas fa-user" style="color:#8B4513;"></i>
+                                                                <span class="{{ $gNome !== '' ? 'fw-semibold' : '' }}" style="color:#8B4513;">
+                                                                    {{ $gNome !== '' ? $gNome : 'Ospite' }} /A. {{ $participant->nickname }}
+                                                                </span>
                                                             </span>
-                                                        </span>
+                                                            @if($canOrganizerRemoveGuest)
+                                                                <form action="{{ route('events.admin-remove-guest', [$event, $participant]) }}" method="POST" class="d-inline flex-shrink-0"
+                                                                      onsubmit="return confirm('Rimuovere questo amico dall\'elenco di {{ $participant->nickname }}?');">
+                                                                    @csrf
+                                                                    <input type="hidden" name="guest_index" value="{{ $gi }}">
+                                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                                            style="padding: 0.1rem 0.35rem; font-size: 0.7rem; line-height: 1.1;"
+                                                                            title="Con il meno togli amico (solo admin/organizzatore)"
+                                                                            aria-label="Con il meno togli amico (solo admin/organizzatore)">
+                                                                        <i class="fas fa-user-minus" aria-hidden="true"></i> Togli amico
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+                                                        </div>
                                                     @endif
                                                 </div>
                                             @endfor
@@ -1604,6 +1621,8 @@
                                         $hasGuests = $participant->pivot->amici > 0;
                                         $ospitiEntries = \App\Support\OspitiGuestStore::decode($participant->pivot->ospiti_inseriti_il ?? null);
                                         $showGuestRows = $hasGuests && ($canSeeList || $currentUserIsParticipant);
+                                        $canOrganizerRemoveGuest = auth()->check() && !$currentUserIsParticipant
+                                            && (auth()->user()->isAdmin() || (int) $event->id_organizzatore === (int) auth()->id());
                                     @endphp
 
                                     <div class="mb-2" id="participant-{{ $participant->getKey() }}">
@@ -1758,12 +1777,27 @@
                                                             </div>
                                                         @endif
                                                     @else
-                                                        <span class="small text-muted">
-                                                            <i class="fas fa-user" style="color:#8B4513;"></i>
-                                                            <span class="{{ $gNome !== '' ? 'fw-semibold' : '' }}" style="color:#8B4513;">
-                                                                {{ $gNome !== '' ? $gNome : 'Ospite' }} /A. {{ $participant->nickname }}
+                                                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                            <span class="small text-muted">
+                                                                <i class="fas fa-user" style="color:#8B4513;"></i>
+                                                                <span class="{{ $gNome !== '' ? 'fw-semibold' : '' }}" style="color:#8B4513;">
+                                                                    {{ $gNome !== '' ? $gNome : 'Ospite' }} /A. {{ $participant->nickname }}
+                                                                </span>
                                                             </span>
-                                                        </span>
+                                                            @if($canOrganizerRemoveGuest)
+                                                                <form action="{{ route('events.admin-remove-guest', [$event, $participant]) }}" method="POST" class="d-inline flex-shrink-0"
+                                                                      onsubmit="return confirm('Rimuovere questo amico dall\'elenco di {{ $participant->nickname }}?');">
+                                                                    @csrf
+                                                                    <input type="hidden" name="guest_index" value="{{ $gi }}">
+                                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                                            style="padding: 0.1rem 0.35rem; font-size: 0.7rem; line-height: 1.1;"
+                                                                            title="Con il meno togli amico (solo admin/organizzatore)"
+                                                                            aria-label="Con il meno togli amico (solo admin/organizzatore)">
+                                                                        <i class="fas fa-user-minus" aria-hidden="true"></i> Togli amico
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+                                                        </div>
                                                     @endif
                                                 </div>
                                             @endfor

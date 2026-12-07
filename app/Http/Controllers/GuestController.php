@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\User;
 use App\Support\AdminNotifier;
 use App\Support\OspitiGuestStore;
 use Illuminate\Http\Request;
@@ -86,15 +87,59 @@ class GuestController extends Controller
             return back()->with('error', 'Non sei iscritto a questo evento.');
         }
 
+        $result = $this->performGuestRemoval($event, Auth::id(), $participation, (int) $validated['guest_index']);
+        if ($result['error'] !== null) {
+            return back()->with('error', $result['error']);
+        }
+
+        return back()->with($result['message'] ? ['success' => $result['message']] : [])
+            ->with('scrollTo', 'participant-' . Auth::id());
+    }
+
+    /**
+     * Stessa rimozione di un ospite, ma eseguita dall'admin o dall'organizzatore
+     * dell'evento per conto di un altro iscritto (es. l'iscritto non riesce a
+     * farlo da solo).
+     */
+    public function adminRemoveGuest(Request $request, Event $event, User $user)
+    {
+        $actor = Auth::user();
+        $isAllowed = $actor && ($actor->isAdmin() || (int) $event->id_organizzatore === (int) $actor->getKey());
+        if (!$isAllowed) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'guest_index' => 'required|integer|min:0',
+        ]);
+
+        $participation = $event->participants()->where('utente.userID', $user->getKey())->first();
+        if (!$participation) {
+            return back()->with('error', $user->nickname . ' non è iscritto a questo evento.');
+        }
+
+        $result = $this->performGuestRemoval($event, $user->getKey(), $participation, (int) $validated['guest_index']);
+        if ($result['error'] !== null) {
+            return back()->with('error', $result['error']);
+        }
+
+        return back()->with($result['message'] ? ['success' => $result['message']] : []);
+    }
+
+    /**
+     * Logica comune di rimozione ospite, condivisa tra chi rimuove il proprio
+     * amico e l'admin/organizzatore che lo rimuove per conto di un iscritto.
+     */
+    private function performGuestRemoval(Event $event, int $participantUserId, $participation, int $idx): array
+    {
         $currentGuests = (int) ($participation->pivot->amici ?? 0);
-        $idx = (int) $validated['guest_index'];
 
         if ($currentGuests <= 0) {
-            return back()->with('error', 'Non hai ospiti da rimuovere.');
+            return ['error' => 'Non ci sono ospiti da rimuovere.', 'message' => null];
         }
 
         if ($idx >= $currentGuests) {
-            return back()->with('error', 'Selezione amico non valida.');
+            return ['error' => 'Selezione amico non valida.', 'message' => null];
         }
 
         try {
@@ -103,7 +148,7 @@ class GuestController extends Controller
             $removedHadName = trim((string) ($entries[$idx]['nome'] ?? '')) !== '';
             array_splice($entries, $idx, 1);
 
-            $event->participants()->updateExistingPivot(Auth::id(), [
+            $event->participants()->updateExistingPivot($participantUserId, [
                 'amici' => $currentGuests - 1,
                 'ospiti_inseriti_il' => OspitiGuestStore::encode($entries),
             ]);
@@ -123,14 +168,11 @@ class GuestController extends Controller
             // Se l'ospite non aveva ancora un nome (es. aggiunto per sbaglio e poi
             // annullato con "Annulla" prima di scrivere il nome), "Amico rimosso
             // dall'elenco" sarebbe ingannevole: non e' mai stato davvero inserito.
-            $removeSuccessMessage = $removedHadName ? 'Amico rimosso dall\'elenco.' : null;
-
-            return back()->with($removeSuccessMessage ? ['success' => $removeSuccessMessage] : [])
-                ->with('scrollTo', 'participant-' . Auth::id());
+            return ['error' => null, 'message' => $removedHadName ? 'Amico rimosso dall\'elenco.' : null];
         } catch (\Exception $e) {
             \Log::error('Errore rimozione ospite: ' . $e->getMessage());
 
-            return back()->with('error', 'Errore durante la rimozione dell\'ospite.');
+            return ['error' => 'Errore durante la rimozione dell\'ospite.', 'message' => null];
         }
     }
 

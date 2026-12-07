@@ -907,6 +907,8 @@ Route::middleware(['auth', 'approved'])->group(function () {
     // Gestione ospiti
     Route::post('/events/{event}/add-guest', [GuestController::class, 'addGuest'])->name('events.add-guest');
     Route::post('/events/{event}/remove-guest', [GuestController::class, 'removeGuest'])->name('events.remove-guest');
+    // Admin/organizzatore: rimuove l'ospite di un altro iscritto.
+    Route::post('/events/{event}/participants/{user}/remove-guest', [GuestController::class, 'adminRemoveGuest'])->name('events.admin-remove-guest');
     Route::post('/events/{event}/guest-name', [GuestController::class, 'updateGuestName'])->name('events.update-guest-name');
 });
 

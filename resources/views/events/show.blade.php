@@ -1038,6 +1038,12 @@
                             @endauth
                         </h5>
 
+                        @if($event->allow_guests)
+                            <div class="small text-muted mb-2">
+                                <i class="fas fa-user-friends me-1"></i> Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
+                            </div>
+                        @endif
+
                         @php $canSeeList = true; @endphp
                         @if($event->participants->count() > 0)
                             <div class="list-group list-group-flush">
@@ -1609,6 +1615,12 @@
                         @endif
                     @endauth
                 </h5>
+
+                @if($event->allow_guests)
+                    <div class="small text-muted mb-2">
+                        <i class="fas fa-user-friends me-1"></i> Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
+                    </div>
+                @endif
 
                 {{-- Lista partecipanti --}}
                 @php $canSeeList = true; @endphp

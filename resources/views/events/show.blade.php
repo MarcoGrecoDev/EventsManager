@@ -856,7 +856,7 @@
                                                  : 'Conteggio partecipanti (iscritti più eventuali ospiti). Senza un massimo definito, Lib. e Tot. non si applicano.') }}">
                                         @if($event->allow_guests)
                                             <div class="small" style="white-space: nowrap; line-height: 1.1;">
-                                                <i class="fas fa-user-friends me-1"></i>Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
+                                                <i class="fas fa-user-friends me-1"></i>Puoi portare Max <strong>{{ $event->max_guests_per_user ?: 10 }}</strong> ospiti
                                             </div>
                                         @endif
                                         <div class="d-flex align-items-center gap-2">

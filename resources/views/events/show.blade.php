@@ -1039,7 +1039,7 @@
                         </h5>
 
                         @if($event->allow_guests)
-                            <div class="small text-muted mb-2">
+                            <div class="small text-muted mb-2" style="white-space: nowrap;">
                                 <i class="fas fa-user-friends me-1"></i> Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
                             </div>
                         @endif
@@ -1617,7 +1617,7 @@
                 </h5>
 
                 @if($event->allow_guests)
-                    <div class="small text-muted mb-2">
+                    <div class="small text-muted mb-2" style="white-space: nowrap;">
                         <i class="fas fa-user-friends me-1"></i> Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
                     </div>
                 @endif

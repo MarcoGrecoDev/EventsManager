@@ -787,6 +787,12 @@
                                     </div>
                                 </div>
 
+                                @if($event->allow_guests)
+                                    <div class="text-end small text-muted mb-1" style="white-space: nowrap;">
+                                        <i class="fas fa-user-friends me-1"></i>Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
+                                    </div>
+                                @endif
+
                                 {{-- Riga 3: Prezzo | Mappa | Iscrizioni | Box iscritti --}}
                                 <div class="event-meta-row event-meta-row--line3 mt-1">
                                     <div class="event-meta-price-box event-meta-row__cell">

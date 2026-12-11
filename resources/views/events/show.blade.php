@@ -787,12 +787,6 @@
                                     </div>
                                 </div>
 
-                                @if($event->allow_guests)
-                                    <div class="text-end small text-muted mb-1" style="white-space: nowrap;">
-                                        <i class="fas fa-user-friends me-1"></i>Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
-                                    </div>
-                                @endif
-
                                 {{-- Riga 3: Prezzo | Mappa | Iscrizioni | Box iscritti --}}
                                 <div class="event-meta-row event-meta-row--line3 mt-1">
                                     <div class="event-meta-price-box event-meta-row__cell">
@@ -854,25 +848,33 @@
                                         </div>
                                     @endif
                                     <div class="event-meta-posti-box event-meta-row__cell event-meta-posti-box--hint {{ $eventMetaPostiGapBlink ? 'event-meta-posti-box--part-gap' : '' }}"
+                                         @if($event->allow_guests) style="flex-direction: column; align-items: flex-end; gap: 0.1rem;" @endif
                                          title="{{ $eventMetaPostiGapBlink
                                              ? 'Restano 1 o 2 posti liberi rispetto al massimo: il box lampeggia per segnalare che l’evento è quasi al completo.'
                                              : ($postiTotali !== null
                                                  ? 'Iscritti (Iscr.), posti ancora liberi (Lib.) e numero massimo di posti previsto (Tot.).'
                                                  : 'Conteggio partecipanti (iscritti più eventuali ospiti). Senza un massimo definito, Lib. e Tot. non si applicano.') }}">
-                                        <i class="fas fa-users"></i>
-                                        <span class="event-meta-posti-line">
-                                            <span class="event-meta-label-iscritti">Iscr.</span> <strong>{{ $iscrittiCount }}</strong>
-                                            <span class="event-meta-posti-sep"> / </span>
-                                            <span class="event-meta-label-liberi">Lib.</span> <strong>{{ $postiLiberi !== null ? $postiLiberi : '—' }}</strong>
-                                            <span class="event-meta-posti-sep"> / </span>
-                                            <span class="event-meta-label-totali">Tot.</span> <strong>{{ $postiTotali !== null ? $postiTotali : '—' }}</strong>
-                                            @if($eventMetaPostiGapBlink)
-                                                <span class="event-meta-ultimi-posti ms-1">{{ $postiLiberi == 1 ? 'Ultimo Posto Disponibile' : 'Ultimi ' . $postiLiberi . ' Posti Disponibili' }}</span>
-                                            @endif
-                                            @if($postiTotali === null)
-                                                <small class="event-meta-posti-hint"> (posti illimitati)</small>
-                                            @endif
-                                        </span>
+                                        @if($event->allow_guests)
+                                            <div class="small" style="white-space: nowrap; line-height: 1.1;">
+                                                <i class="fas fa-user-friends me-1"></i>Amici Max: <strong>{{ $event->max_guests_per_user ?: 10 }}</strong>
+                                            </div>
+                                        @endif
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-users"></i>
+                                            <span class="event-meta-posti-line">
+                                                <span class="event-meta-label-iscritti">Iscr.</span> <strong>{{ $iscrittiCount }}</strong>
+                                                <span class="event-meta-posti-sep"> / </span>
+                                                <span class="event-meta-label-liberi">Lib.</span> <strong>{{ $postiLiberi !== null ? $postiLiberi : '—' }}</strong>
+                                                <span class="event-meta-posti-sep"> / </span>
+                                                <span class="event-meta-label-totali">Tot.</span> <strong>{{ $postiTotali !== null ? $postiTotali : '—' }}</strong>
+                                                @if($eventMetaPostiGapBlink)
+                                                    <span class="event-meta-ultimi-posti ms-1">{{ $postiLiberi == 1 ? 'Ultimo Posto Disponibile' : 'Ultimi ' . $postiLiberi . ' Posti Disponibili' }}</span>
+                                                @endif
+                                                @if($postiTotali === null)
+                                                    <small class="event-meta-posti-hint"> (posti illimitati)</small>
+                                                @endif
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

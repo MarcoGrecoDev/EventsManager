@@ -582,11 +582,9 @@
                     </div>
                     <div class="card-body">
                         <p class="small text-muted">
-                            Proponi due eventi futuri come alternativa tra loro (anche con date diverse):
-                            in home verranno mostrati insieme in un unico box, con la spiegazione per gli
-                            utenti. Prevale quello con più iscritti, ma annullare l'altro resta una scelta
-                            tua o dell'organizzatore, da fare con gli strumenti di gestione evento già
-                            presenti (qui si gestisce solo il collegamento tra i due).
+                            Abbina due eventi alternativi da mostrare insieme agli utenti: vince quello
+                            con più iscritti. L'annullamento dell'altro rimane manuale, dalla gestione
+                            eventi.
                         </p>
 
                         @if($choicePairs->isNotEmpty())
@@ -613,11 +611,11 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('admin.events.link-choice') }}" method="POST" class="d-flex flex-wrap align-items-end gap-2">
+                        <form action="{{ route('admin.events.link-choice') }}" method="POST" class="d-flex flex-nowrap align-items-end gap-2" style="overflow-x: auto;">
                             @csrf
-                            <div>
+                            <div class="flex-shrink-1" style="min-width: 0;">
                                 <label class="form-label small mb-1" for="choice_event_a">Primo evento</label>
-                                <select class="form-select form-select-sm" id="choice_event_a" name="event_a_id" required style="min-width: 220px;">
+                                <select class="form-select form-select-sm" id="choice_event_a" name="event_a_id" required style="width: 140px;">
                                     <option value="">Scegli...</option>
                                     @foreach($choiceEventsAvailable as $ev)
                                         <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>
@@ -625,16 +623,16 @@
                                 </select>
                             </div>
                             <div class="fw-semibold">VS</div>
-                            <div>
+                            <div class="flex-shrink-1" style="min-width: 0;">
                                 <label class="form-label small mb-1" for="choice_event_b">Secondo evento</label>
-                                <select class="form-select form-select-sm" id="choice_event_b" name="event_b_id" required style="min-width: 220px;">
+                                <select class="form-select form-select-sm" id="choice_event_b" name="event_b_id" required style="width: 140px;">
                                     <option value="">Scegli...</option>
                                     @foreach($choiceEventsAvailable as $ev)
                                         <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>
                                     @endforeach
                                 </select>
                             </div>
-                            <button type="submit" class="btn btn-sm btn-primary">
+                            <button type="submit" class="btn btn-sm btn-primary flex-shrink-0">
                                 <i class="fas fa-link me-1"></i>Collega
                             </button>
                         </form>

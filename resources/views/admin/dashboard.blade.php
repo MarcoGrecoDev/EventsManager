@@ -614,8 +614,8 @@
                         <form action="{{ route('admin.events.link-choice') }}" method="POST" class="d-flex flex-nowrap align-items-end gap-2" style="overflow-x: auto;">
                             @csrf
                             <div class="flex-shrink-1" style="min-width: 0;">
-                                <label class="form-label small mb-1" for="choice_event_a">Primo evento</label>
-                                <select class="form-select form-select-sm" id="choice_event_a" name="event_a_id" required style="width: 140px;">
+                                <label class="form-label small mb-1 text-dark" for="choice_event_a">Primo evento</label>
+                                <select class="form-select form-select-sm" id="choice_event_a" name="event_a_id" required style="width: 190px;">
                                     <option value="">Scegli...</option>
                                     @foreach($choiceEventsAvailable as $ev)
                                         <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>
@@ -624,8 +624,8 @@
                             </div>
                             <div class="fw-semibold">VS</div>
                             <div class="flex-shrink-1" style="min-width: 0;">
-                                <label class="form-label small mb-1" for="choice_event_b">Secondo evento</label>
-                                <select class="form-select form-select-sm" id="choice_event_b" name="event_b_id" required style="width: 140px;">
+                                <label class="form-label small mb-1 text-dark" for="choice_event_b">Secondo evento</label>
+                                <select class="form-select form-select-sm" id="choice_event_b" name="event_b_id" required style="width: 190px;">
                                     <option value="">Scegli...</option>
                                     @foreach($choiceEventsAvailable as $ev)
                                         <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>

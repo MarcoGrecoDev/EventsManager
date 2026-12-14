@@ -323,10 +323,10 @@
                                             <div class="small text-muted">{{ $pair->dataevento->locale('it')->translatedFormat('l j F') }}</div>
                                         </a>
                                         <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 mt-1">
-                                            <div class="badge bg-primary"><i class="fas fa-users me-1"></i>{{ $pair->participants_count }} iscritti</div>
-                                            <a href="{{ route('events.show', $pair) }}" class="btn btn-sm btn-outline-success">
+                                            <a href="{{ route('events.show', $pair) }}" class="btn btn-outline-success d-inline-flex align-items-center" style="padding: 0.35em 0.65em; font-size: 0.75em; line-height: 1;">
                                                 <i class="fas fa-arrow-right me-1"></i>Apri evento
                                             </a>
+                                            <div class="badge bg-primary"><i class="fas fa-users me-1"></i>{{ $pair->participants_count }} iscritti</div>
                                         </div>
                                         @if($pair->getHomepagePreview(90) !== '')
                                             <p class="small text-muted mt-2 mb-0">{{ $pair->getHomepagePreview(90) }}</p>
@@ -341,10 +341,10 @@
                                             <div class="small text-muted">{{ $otherEvent->dataevento->locale('it')->translatedFormat('l j F') }}</div>
                                         </a>
                                         <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 mt-1">
-                                            <div class="badge bg-primary"><i class="fas fa-users me-1"></i>{{ $otherEvent->participants_count }} iscritti</div>
-                                            <a href="{{ route('events.show', $otherEvent) }}" class="btn btn-sm btn-outline-success">
+                                            <a href="{{ route('events.show', $otherEvent) }}" class="btn btn-outline-success d-inline-flex align-items-center" style="padding: 0.35em 0.65em; font-size: 0.75em; line-height: 1;">
                                                 <i class="fas fa-arrow-right me-1"></i>Apri evento
                                             </a>
+                                            <div class="badge bg-primary"><i class="fas fa-users me-1"></i>{{ $otherEvent->participants_count }} iscritti</div>
                                         </div>
                                         @if($otherEvent->getHomepagePreview(90) !== '')
                                             <p class="small text-muted mt-2 mb-0">{{ $otherEvent->getHomepagePreview(90) }}</p>

@@ -22,9 +22,38 @@ class EventController extends Controller
         // all'amministratore, per tenerlo sotto controllo; gli altri utenti non lo vedono.
         $isAdminViewer = Auth::check() && Auth::user()->isAdmin();
 
+        // "Scelta tra due eventi": coppie collegate dall'admin, mostrate insieme in un
+        // box unico invece che separate nell'elenco normale (non serve siano alla stessa
+        // data). Una coppia compare solo se entrambi i lati sono ancora validi da mostrare.
+        $choicePairs = Event::with(['user', 'participants'])
+            ->when(!$isAdminViewer, fn ($q) => $q->active())
+            ->upcoming()
+            ->whereNotNull('linked_event_id')
+            ->get()
+            ->filter(function ($event) use ($isAdminViewer) {
+                $linked = $event->linkedEvent;
+                if (!$linked || $linked->getKey() === $event->getKey()) {
+                    return false;
+                }
+                if (!$isAdminViewer && !$linked->is_active) {
+                    return false;
+                }
+                if ($linked->dataevento === null || $linked->dataevento->lt(now()->startOfDay())) {
+                    return false;
+                }
+
+                return $event->getKey() < $linked->getKey();
+            })
+            ->values();
+
+        $choicePairExcludedIds = $choicePairs
+            ->flatMap(fn ($pair) => [$pair->getKey(), (int) $pair->linked_event_id])
+            ->all();
+
         $events = Event::with(['user', 'participants'])
             ->when(!$isAdminViewer, fn ($q) => $q->active())
             ->upcoming()
+            ->when($choicePairExcludedIds !== [], fn ($q) => $q->whereNotIn('IDevento', $choicePairExcludedIds))
             ->ordered()
             ->paginate(12);
 
@@ -128,7 +157,8 @@ class EventController extends Controller
                 'visitVsActivePct',
                 'adminPendingRegistrationBanner',
                 'loginAnnouncementMessage',
-                'adminAnnouncementMessage'
+                'adminAnnouncementMessage',
+                'choicePairs'
             ))
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
             ->header('Pragma', 'no-cache');

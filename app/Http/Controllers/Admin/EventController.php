@@ -818,6 +818,46 @@ class EventController extends Controller
         return back()->with('success', 'Messaggio popup aggiornato con successo!');
     }
 
+    /**
+     * "Scelta tra due eventi": collega due eventi come alternativa l'uno all'altro
+     * (non devono essere per forza nella stessa data). In home verranno proposti
+     * insieme in un unico box; prevale quello con più iscritti, ma l'annullamento
+     * dell'altro resta una decisione manuale dell'admin o dell'organizzatore.
+     */
+    public function linkChoiceEvents(Request $request)
+    {
+        $validated = $request->validate([
+            'event_a_id' => ['required', 'integer', 'exists:evento,IDevento'],
+            'event_b_id' => ['required', 'integer', 'different:event_a_id', 'exists:evento,IDevento'],
+        ]);
+
+        $eventA = Event::findOrFail($validated['event_a_id']);
+        $eventB = Event::findOrFail($validated['event_b_id']);
+
+        // Se uno dei due era già collegato a un terzo evento, scollega prima quello
+        // (ogni evento può far parte di una sola coppia alla volta).
+        foreach ([$eventA, $eventB] as $event) {
+            if ($event->linked_event_id && !in_array((int) $event->linked_event_id, [$eventA->getKey(), $eventB->getKey()], true)) {
+                Event::where('IDevento', $event->linked_event_id)->update(['linked_event_id' => null]);
+            }
+        }
+
+        $eventA->update(['linked_event_id' => $eventB->getKey()]);
+        $eventB->update(['linked_event_id' => $eventA->getKey()]);
+
+        return back()->with('success', '"' . $eventA->title . '" e "' . $eventB->title . '" sono ora proposti insieme come alternativa.');
+    }
+
+    public function unlinkChoiceEvent(Event $event)
+    {
+        if ($event->linked_event_id) {
+            Event::where('IDevento', $event->linked_event_id)->update(['linked_event_id' => null]);
+        }
+        $event->update(['linked_event_id' => null]);
+
+        return back()->with('success', 'Collegamento tra i due eventi rimosso.');
+    }
+
     private function processGalleryImages(array $images, Event $event): void
     {
         $uploadResults = $this->imageService->uploadEventImages($images, $event->getKey());

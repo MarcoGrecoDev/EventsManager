@@ -32,6 +32,7 @@ class Event extends Model
         'greeting_box_enabled', 'greeting_box_duration', 'greeting_box_message',
         'greeting_box_max_width', 'greeting_box_border_color', 'greeting_box_bg_color',
         'iscrizioni_chiuse',
+        'linked_event_id',
     ];
 
     protected $casts = [
@@ -282,6 +283,16 @@ class Event extends Model
     {
         return $this->belongsToMany(User::class, 'partecipa', 'id_evento', 'id_utente', 'IDevento', 'userID')
             ->withPivot('amici', 'data_iscrizione', 'ospiti_inseriti_il');
+    }
+
+    /**
+     * Evento "alternativo" proposto in coppia con questo (stesso meccanismo in entrambe
+     * le direzioni): chi ha più iscritti prevale, l'altro viene annullato a discrezione
+     * dell'admin/organizzatore. Non deve essere per forza nella stessa data.
+     */
+    public function linkedEvent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'linked_event_id', 'IDevento');
     }
 
     public function ratings(): HasMany

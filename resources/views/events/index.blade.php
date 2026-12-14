@@ -303,6 +303,44 @@
             </div>
         @endguest
 
+        @if($choicePairs->isNotEmpty() && $events->currentPage() === 1)
+            <div class="mb-4">
+                @foreach($choicePairs as $pair)
+                    @php $otherEvent = $pair->linkedEvent; @endphp
+                    <div class="card border-2 shadow-sm mb-3" style="border-color: #fd7e14 !important;">
+                        <div class="card-header bg-warning bg-opacity-25 fw-bold text-center">
+                            <i class="fas fa-balance-scale me-1"></i> Scegli uno dei due: parteciperà quello con più iscritti
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3 text-center align-items-center">
+                                <div class="col-5">
+                                    <a href="{{ route('events.show', $pair) }}" class="text-decoration-none">
+                                        <div class="fw-semibold">{{ $pair->title }}</div>
+                                        <div class="small text-muted">{{ $pair->dataevento->locale('it')->translatedFormat('l j F') }}</div>
+                                        <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $pair->participants_count }} iscritti</div>
+                                    </a>
+                                </div>
+                                <div class="col-2 fw-bold text-muted">VS</div>
+                                <div class="col-5">
+                                    <a href="{{ route('events.show', $otherEvent) }}" class="text-decoration-none">
+                                        <div class="fw-semibold">{{ $otherEvent->title }}</div>
+                                        <div class="small text-muted">{{ $otherEvent->dataevento->locale('it')->translatedFormat('l j F') }}</div>
+                                        <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $otherEvent->participants_count }} iscritti</div>
+                                    </a>
+                                </div>
+                            </div>
+                            <p class="small text-muted mt-3 mb-0 text-center">
+                                Questi due eventi sono proposti come alternativa: parteciperà quello con più
+                                iscrizioni, l'altro verrà annullato a discrezione dell'organizzatore o
+                                dell'amministratore. Puoi iscriverti a entrambi se vuoi: l'iscrizione a uno
+                                non esclude l'altro.
+                            </p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
         @if($events->count() > 0)
             {{-- PC: 2 card per riga, stessa altezza; immagine a sinistra, contenuto a destra --}}
             <div class="row g-4 align-items-stretch">

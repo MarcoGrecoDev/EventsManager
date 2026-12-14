@@ -573,6 +573,75 @@
                 </div>
             </div>
         </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-3 admin-dashboard-panel-border">
+                    <div class="card-header bg-white border-bottom py-3 fw-semibold">
+                        <i class="fas fa-balance-scale text-primary me-2"></i>Scelta tra due eventi
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted">
+                            Proponi due eventi futuri come alternativa tra loro (anche con date diverse):
+                            in home verranno mostrati insieme in un unico box, con la spiegazione per gli
+                            utenti. Prevale quello con più iscritti, ma annullare l'altro resta una scelta
+                            tua o dell'organizzatore, da fare con gli strumenti di gestione evento già
+                            presenti (qui si gestisce solo il collegamento tra i due).
+                        </p>
+
+                        @if($choicePairs->isNotEmpty())
+                            <div class="mb-3">
+                                <div class="fw-semibold small mb-1">Coppie attive:</div>
+                                <div class="d-grid gap-2">
+                                    @foreach($choicePairs as $pair)
+                                        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap p-2 border rounded-3 bg-light">
+                                            <div class="small">
+                                                <strong>{{ $pair->title }}</strong> ({{ $pair->participants_count }} iscritti)
+                                                <span class="mx-1 text-muted">VS</span>
+                                                <strong>{{ $pair->linkedEvent->title }}</strong> ({{ $pair->linkedEvent->participants_count }} iscritti)
+                                            </div>
+                                            <form action="{{ route('admin.events.unlink-choice', $pair) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Scollegare questi due eventi? Non verranno più proposti insieme.');">
+                                                    <i class="fas fa-unlink me-1"></i>Scollega
+                                                </button>
+                                            </form>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+
+                        <form action="{{ route('admin.events.link-choice') }}" method="POST" class="d-flex flex-wrap align-items-end gap-2">
+                            @csrf
+                            <div>
+                                <label class="form-label small mb-1" for="choice_event_a">Primo evento</label>
+                                <select class="form-select form-select-sm" id="choice_event_a" name="event_a_id" required style="min-width: 220px;">
+                                    <option value="">Scegli...</option>
+                                    @foreach($choiceEventsAvailable as $ev)
+                                        <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="fw-semibold">VS</div>
+                            <div>
+                                <label class="form-label small mb-1" for="choice_event_b">Secondo evento</label>
+                                <select class="form-select form-select-sm" id="choice_event_b" name="event_b_id" required style="min-width: 220px;">
+                                    <option value="">Scegli...</option>
+                                    @foreach($choiceEventsAvailable as $ev)
+                                        <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                <i class="fas fa-link me-1"></i>Collega
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>

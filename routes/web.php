@@ -932,7 +932,20 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         $eventsCount = Event::where('pubblicato', 1)->count();
         $pendingUsers = User::where('abilitato', 3)->where('ruolo', '!=', 0)->count();
 
-        return view('admin.dashboard', compact('usersCount', 'eventsCount', 'pendingUsers'));
+        // "Scelta tra due eventi": proposte attive e lista di eventi futuri pubblicati
+        // tra cui scegliere la prossima coppia da proporre.
+        $choiceEventsAvailable = Event::where('pubblicato', 1)
+            ->where('dataevento', '>', now())
+            ->orderBy('dataevento')
+            ->get(['IDevento', 'nome', 'dataevento']);
+
+        $choicePairs = Event::where('pubblicato', 1)
+            ->whereNotNull('linked_event_id')
+            ->with('linkedEvent')
+            ->get()
+            ->filter(fn ($e) => $e->linkedEvent !== null && $e->getKey() < $e->linked_event_id);
+
+        return view('admin.dashboard', compact('usersCount', 'eventsCount', 'pendingUsers', 'choiceEventsAvailable', 'choicePairs'));
     })->name('dashboard');
 
     Route::post('/home-pending-registrations/dismiss', [\App\Http\Controllers\Admin\HomePendingBannerController::class, 'dismiss'])
@@ -971,6 +984,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/events/{event}/toggle-status', [\App\Http\Controllers\Admin\EventController::class, 'toggleStatus'])->name('events.toggle-status');
     Route::post('/events/{event}/toggle-registration', [\App\Http\Controllers\Admin\EventController::class, 'toggleRegistration'])->name('events.toggle-registration');
     Route::post('/events/{event}/greeting-box', [\App\Http\Controllers\Admin\EventController::class, 'updateGreetingBox'])->name('events.greeting-box.update');
+    // "Scelta tra due eventi": collega/scollega due eventi come alternativa.
+    Route::post('/events/link-choice', [\App\Http\Controllers\Admin\EventController::class, 'linkChoiceEvents'])->name('events.link-choice');
+    Route::post('/events/{event}/unlink-choice', [\App\Http\Controllers\Admin\EventController::class, 'unlinkChoiceEvent'])->name('events.unlink-choice');
     Route::get('/users/finder-suggestions', [\App\Http\Controllers\Admin\UserController::class, 'finderSuggestions'])->name('users.finder-suggestions');
     Route::get('/users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
     Route::post('/users/{user}/impersonate', [ImpersonationController::class, 'start'])->name('users.impersonate');

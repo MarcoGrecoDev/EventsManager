@@ -577,11 +577,11 @@
         <div class="row g-3 mt-1">
             <div class="col-12">
                 <div class="card border-0 shadow-sm rounded-3 admin-dashboard-panel-border">
-                    <div class="card-header bg-white border-bottom py-3 fw-semibold" style="color:#003366 !important;">
+                    <div class="card-header bg-white border-bottom py-3 fw-semibold" style="color:#001a33 !important;">
                         <i class="fas fa-balance-scale text-primary me-2"></i>Scelta tra due eventi
                     </div>
                     <div class="card-body">
-                        <p class="small" style="color:#003366 !important;">
+                        <p class="small" style="color:#001a33 !important;">
                             Abbina due eventi alternativi da mostrare insieme agli utenti: vince quello
                             con più iscritti. L'annullamento dell'altro rimane manuale, dalla gestione
                             eventi.
@@ -614,7 +614,7 @@
                         <form action="{{ route('admin.events.link-choice') }}" method="POST" class="d-flex flex-nowrap align-items-end gap-2" style="overflow-x: auto;">
                             @csrf
                             <div class="flex-shrink-1" style="min-width: 0;">
-                                <label class="form-label small mb-1" for="choice_event_a" style="color:#003366 !important;">Primo evento</label>
+                                <label class="form-label small mb-1" for="choice_event_a" style="color:#001a33 !important;">Primo evento</label>
                                 <select class="form-select form-select-sm" id="choice_event_a" name="event_a_id" required style="width: 190px;">
                                     <option value="">Scegli...</option>
                                     @foreach($choiceEventsAvailable as $ev)
@@ -624,7 +624,7 @@
                             </div>
                             <div class="fw-semibold">VS</div>
                             <div class="flex-shrink-1" style="min-width: 0;">
-                                <label class="form-label small mb-1" for="choice_event_b" style="color:#003366 !important;">Secondo evento</label>
+                                <label class="form-label small mb-1" for="choice_event_b" style="color:#001a33 !important;">Secondo evento</label>
                                 <select class="form-select form-select-sm" id="choice_event_b" name="event_b_id" required style="width: 190px;">
                                     <option value="">Scegli...</option>
                                     @foreach($choiceEventsAvailable as $ev)

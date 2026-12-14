@@ -577,17 +577,17 @@
         <div class="row g-3 mt-1">
             <div class="col-12">
                 <div class="card border-0 shadow-sm rounded-3 admin-dashboard-panel-border">
-                    <div class="card-header bg-white border-bottom py-3" style="color:#001a33 !important;">
+                    <div class="card-header bg-white py-2" style="color:#001a33 !important;">
                         <div class="fw-semibold">
                             <i class="fas fa-balance-scale text-primary me-2"></i>Scelta tra due eventi
                         </div>
-                        <p class="small mb-0 mt-1" style="color:#001a33 !important;">
+                        <p class="small mb-0" style="color:#001a33 !important;">
                             Abbina due eventi alternativi da mostrare insieme agli utenti: vince quello
                             con più iscritti. L'annullamento dell'altro rimane manuale, dalla gestione
                             eventi.
                         </p>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body py-2">
                         @if($choicePairs->isNotEmpty())
                             <div class="mb-3">
                                 <div class="fw-semibold small mb-1">Coppie attive:</div>

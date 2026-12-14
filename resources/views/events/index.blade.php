@@ -309,16 +309,19 @@
                     @php $otherEvent = $pair->linkedEvent; @endphp
                     <div class="card border-2 shadow-sm mb-3" style="border-color: #fd7e14 !important;">
                         <div class="card-header bg-warning bg-opacity-25 fw-bold text-center">
-                            <i class="fas fa-balance-scale me-1"></i> Scegli uno dei due: parteciperà quello con più iscritti
+                            <i class="fas fa-balance-scale me-1"></i> Due proposte di evento, vediamo insieme quale portare avanti
                         </div>
                         <div class="card-body">
-                            <div class="row g-3 text-center align-items-center">
+                            <div class="row g-3 text-center">
                                 <div class="col-5">
                                     <a href="{{ route('events.show', $pair) }}" class="text-decoration-none">
                                         <div class="fw-semibold">{{ $pair->title }}</div>
                                         <div class="small text-muted">{{ $pair->dataevento->locale('it')->translatedFormat('l j F') }}</div>
                                         <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $pair->participants_count }} iscritti</div>
                                     </a>
+                                    @if($pair->getHomepagePreview(90) !== '')
+                                        <p class="small text-muted mt-2 mb-0">{{ $pair->getHomepagePreview(90) }}</p>
+                                    @endif
                                 </div>
                                 <div class="col-2 fw-bold text-muted">VS</div>
                                 <div class="col-5">
@@ -327,13 +330,15 @@
                                         <div class="small text-muted">{{ $otherEvent->dataevento->locale('it')->translatedFormat('l j F') }}</div>
                                         <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $otherEvent->participants_count }} iscritti</div>
                                     </a>
+                                    @if($otherEvent->getHomepagePreview(90) !== '')
+                                        <p class="small text-muted mt-2 mb-0">{{ $otherEvent->getHomepagePreview(90) }}</p>
+                                    @endif
                                 </div>
                             </div>
                             <p class="small text-muted mt-3 mb-0 text-center">
-                                Questi due eventi sono proposti come alternativa: parteciperà quello con più
-                                iscrizioni, l'altro verrà annullato a discrezione dell'organizzatore o
-                                dell'amministratore. Puoi iscriverti a entrambi se vuoi: l'iscrizione a uno
-                                non esclude l'altro.
+                                Sarà confermato solo l'evento che raccoglierà più adesioni, mentre l'altro
+                                verrà annullato. L'iscrizione a uno non esclude l'altro: potete segnarvi a
+                                entrambi.
                             </p>
                         </div>
                     </div>

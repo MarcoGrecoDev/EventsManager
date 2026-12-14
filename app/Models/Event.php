@@ -33,6 +33,7 @@ class Event extends Model
         'greeting_box_max_width', 'greeting_box_border_color', 'greeting_box_bg_color',
         'iscrizioni_chiuse',
         'linked_event_id',
+        'choice_deadline',
     ];
 
     protected $casts = [
@@ -45,6 +46,7 @@ class Event extends Model
         'greeting_box_enabled' => 'boolean',
         'iscrizioni_chiuse' => 'boolean',
         'visite' => 'integer',
+        'choice_deadline' => 'date',
     ];
 
     // ─── Accessors (legacy → Laravel names used by views) ─────────

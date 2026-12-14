@@ -598,6 +598,9 @@
                                                 <strong>{{ $pair->title }}</strong> ({{ $pair->participants_count }} iscritti)
                                                 <span class="mx-1 text-muted">VS</span>
                                                 <strong>{{ $pair->linkedEvent->title }}</strong> ({{ $pair->linkedEvent->participants_count }} iscritti)
+                                                @if($pair->choice_deadline)
+                                                    <span class="text-muted">— scadenza adesioni: {{ $pair->choice_deadline->format('d/m/Y') }}</span>
+                                                @endif
                                             </div>
                                             <form action="{{ route('admin.events.unlink-choice', $pair) }}" method="POST">
                                                 @csrf
@@ -632,6 +635,10 @@
                                         <option value="{{ $ev->getKey() }}">{{ $ev->title }} — {{ $ev->dataevento->format('d/m/Y') }}</option>
                                     @endforeach
                                 </select>
+                            </div>
+                            <div class="flex-shrink-1" style="min-width: 0;">
+                                <label class="form-label small mb-1" for="choice_deadline" style="color:#001a33 !important;">Scadenza adesioni</label>
+                                <input type="date" class="form-control form-control-sm" id="choice_deadline" name="choice_deadline" style="width: 150px;">
                             </div>
                             <button type="submit" class="btn btn-sm btn-primary flex-shrink-0">
                                 <i class="fas fa-link me-1"></i>Collega

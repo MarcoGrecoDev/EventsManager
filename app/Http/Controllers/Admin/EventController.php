@@ -829,21 +829,23 @@ class EventController extends Controller
         $validated = $request->validate([
             'event_a_id' => ['required', 'integer', 'exists:evento,IDevento'],
             'event_b_id' => ['required', 'integer', 'different:event_a_id', 'exists:evento,IDevento'],
+            'choice_deadline' => ['nullable', 'date'],
         ]);
 
         $eventA = Event::findOrFail($validated['event_a_id']);
         $eventB = Event::findOrFail($validated['event_b_id']);
+        $deadline = $validated['choice_deadline'] ?? null;
 
         // Se uno dei due era già collegato a un terzo evento, scollega prima quello
         // (ogni evento può far parte di una sola coppia alla volta).
         foreach ([$eventA, $eventB] as $event) {
             if ($event->linked_event_id && !in_array((int) $event->linked_event_id, [$eventA->getKey(), $eventB->getKey()], true)) {
-                Event::where('IDevento', $event->linked_event_id)->update(['linked_event_id' => null]);
+                Event::where('IDevento', $event->linked_event_id)->update(['linked_event_id' => null, 'choice_deadline' => null]);
             }
         }
 
-        $eventA->update(['linked_event_id' => $eventB->getKey()]);
-        $eventB->update(['linked_event_id' => $eventA->getKey()]);
+        $eventA->update(['linked_event_id' => $eventB->getKey(), 'choice_deadline' => $deadline]);
+        $eventB->update(['linked_event_id' => $eventA->getKey(), 'choice_deadline' => $deadline]);
 
         return back()->with('success', '"' . $eventA->title . '" e "' . $eventB->title . '" sono ora proposti insieme come alternativa.');
     }
@@ -851,9 +853,9 @@ class EventController extends Controller
     public function unlinkChoiceEvent(Event $event)
     {
         if ($event->linked_event_id) {
-            Event::where('IDevento', $event->linked_event_id)->update(['linked_event_id' => null]);
+            Event::where('IDevento', $event->linked_event_id)->update(['linked_event_id' => null, 'choice_deadline' => null]);
         }
-        $event->update(['linked_event_id' => null]);
+        $event->update(['linked_event_id' => null, 'choice_deadline' => null]);
 
         return back()->with('success', 'Collegamento tra i due eventi rimosso.');
     }

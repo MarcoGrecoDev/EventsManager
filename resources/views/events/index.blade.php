@@ -312,27 +312,31 @@
                             <i class="fas fa-balance-scale me-1"></i> Due proposte di evento, vediamo insieme quale portare avanti
                         </div>
                         <div class="card-body">
-                            <div class="row g-3 text-center">
+                            <div class="row g-3 text-center align-items-stretch">
                                 <div class="col-5">
-                                    <a href="{{ route('events.show', $pair) }}" class="text-decoration-none">
-                                        <div class="fw-semibold">{{ $pair->title }}</div>
-                                        <div class="small text-muted">{{ $pair->dataevento->locale('it')->translatedFormat('l j F') }}</div>
-                                        <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $pair->participants_count }} iscritti</div>
-                                    </a>
-                                    @if($pair->getHomepagePreview(90) !== '')
-                                        <p class="small text-muted mt-2 mb-0">{{ $pair->getHomepagePreview(90) }}</p>
-                                    @endif
+                                    <div class="border rounded-3 bg-white p-2 h-100">
+                                        <a href="{{ route('events.show', $pair) }}" class="text-decoration-none">
+                                            <div class="fw-semibold">{{ $pair->title }}</div>
+                                            <div class="small text-muted">{{ $pair->dataevento->locale('it')->translatedFormat('l j F') }}</div>
+                                            <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $pair->participants_count }} iscritti</div>
+                                        </a>
+                                        @if($pair->getHomepagePreview(90) !== '')
+                                            <p class="small text-muted mt-2 mb-0">{{ $pair->getHomepagePreview(90) }}</p>
+                                        @endif
+                                    </div>
                                 </div>
-                                <div class="col-2 fw-bold text-muted">VS</div>
+                                <div class="col-2 fw-bold text-muted d-flex align-items-center justify-content-center">VS</div>
                                 <div class="col-5">
-                                    <a href="{{ route('events.show', $otherEvent) }}" class="text-decoration-none">
-                                        <div class="fw-semibold">{{ $otherEvent->title }}</div>
-                                        <div class="small text-muted">{{ $otherEvent->dataevento->locale('it')->translatedFormat('l j F') }}</div>
-                                        <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $otherEvent->participants_count }} iscritti</div>
-                                    </a>
-                                    @if($otherEvent->getHomepagePreview(90) !== '')
-                                        <p class="small text-muted mt-2 mb-0">{{ $otherEvent->getHomepagePreview(90) }}</p>
-                                    @endif
+                                    <div class="border rounded-3 bg-white p-2 h-100">
+                                        <a href="{{ route('events.show', $otherEvent) }}" class="text-decoration-none">
+                                            <div class="fw-semibold">{{ $otherEvent->title }}</div>
+                                            <div class="small text-muted">{{ $otherEvent->dataevento->locale('it')->translatedFormat('l j F') }}</div>
+                                            <div class="badge bg-primary mt-1"><i class="fas fa-users me-1"></i>{{ $otherEvent->participants_count }} iscritti</div>
+                                        </a>
+                                        @if($otherEvent->getHomepagePreview(90) !== '')
+                                            <p class="small text-muted mt-2 mb-0">{{ $otherEvent->getHomepagePreview(90) }}</p>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                             <p class="small text-muted mt-3 mb-0 text-center">

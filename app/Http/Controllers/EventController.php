@@ -24,18 +24,20 @@ class EventController extends Controller
 
         // "Scelta tra due eventi": coppie collegate dall'admin, mostrate insieme in un
         // box unico invece che separate nell'elenco normale (non serve siano alla stessa
-        // data). Una coppia compare solo se entrambi i lati sono ancora validi da mostrare.
+        // data). Una coppia compare, ANCHE per l'admin, solo finché entrambi i lati sono
+        // ancora pubblicati: appena uno dei due viene disattivato (vinto/perso deciso),
+        // la coppia si scioglie e quello rimasto attivo torna una scheda normale.
         $choicePairs = Event::with(['user', 'participants'])
-            ->when(!$isAdminViewer, fn ($q) => $q->active())
+            ->active()
             ->upcoming()
             ->whereNotNull('linked_event_id')
             ->get()
-            ->filter(function ($event) use ($isAdminViewer) {
+            ->filter(function ($event) {
                 $linked = $event->linkedEvent;
                 if (!$linked || $linked->getKey() === $event->getKey()) {
                     return false;
                 }
-                if (!$isAdminViewer && !$linked->is_active) {
+                if (!$linked->is_active) {
                     return false;
                 }
                 if ($linked->dataevento === null || $linked->dataevento->lt(now()->startOfDay())) {

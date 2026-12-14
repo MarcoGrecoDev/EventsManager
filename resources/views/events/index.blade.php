@@ -309,7 +309,7 @@
                     @php $otherEvent = $pair->linkedEvent; @endphp
                     <div class="card border-2 shadow-sm mb-3" style="border-color: #fd7e14 !important;">
                         <div class="card-header bg-warning bg-opacity-25 fw-bold text-center">
-                            <i class="fas fa-balance-scale me-1"></i> Due proposte di evento, vediamo insieme quale portare avanti
+                            <i class="fas fa-balance-scale me-1"></i> Due proposte di evento, uno si farà l'altro verrà annullato
                         </div>
                         <div class="card-body">
                             <div class="d-flex align-items-stretch text-center gap-2">

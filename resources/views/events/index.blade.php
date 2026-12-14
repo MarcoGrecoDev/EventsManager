@@ -311,7 +311,7 @@
                         <div class="card-header bg-warning bg-opacity-25 fw-bold text-center">
                             <i class="fas fa-balance-scale me-1"></i> Due proposte di evento, uno si farà l'altro verrà annullato
                             @if($pair->choice_deadline)
-                                <div class="small fw-normal">Decidiamo entro il {{ $pair->choice_deadline->locale('it')->translatedFormat('d F Y') }}</div>
+                                <div class="small fw-normal">Decisioni entro {{ $pair->choice_deadline->locale('it')->translatedFormat('d F Y') }}</div>
                             @endif
                         </div>
                         <div class="card-body">

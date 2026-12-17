@@ -41,7 +41,7 @@
     @auth
         @if($featureSantaSleighEnabled ?? false)
             <div class="card border-0 shadow-sm mb-3">
-                <img src="https://www.artesplorando.it/wp-content/uploads/2025/12/ChatGPT-Image-11-dic-2025-11_17_01-683x1024.png"
+                <img src="{{ asset('buone-feste-2027.png') }}"
                      alt="Buone Feste" class="card-img-top w-100">
             </div>
         @elseif($featureNewYearBannerEnabled ?? false)

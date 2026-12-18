@@ -135,6 +135,11 @@
                                 : session('admin_users_scroll_restore');
                         @endphp
                         @if($users->count() > 0)
+                            {{-- Barra di scorrimento orizzontale "finta" in alto, sincronizzata con la tabella:
+                                 evita di dover scendere fino in fondo alla pagina per scorrere lateralmente. --}}
+                            <div id="adminUsersTopScroller" class="admin-users-top-scroller">
+                                <div id="adminUsersTopScrollerInner" class="admin-users-top-scroller-inner"></div>
+                            </div>
                             {{-- Tabella completa: visibile anche su smartphone (con scroll orizzontale) --}}
                             <div id="adminUsersTableScroller" class="table-responsive admin-users-table-wrapper"
                                 @if(!empty($usersScrollRestore))
@@ -892,6 +897,27 @@
             overflow-y: auto;
             scrollbar-width: auto;
         }
+        .admin-users-top-scroller {
+            overflow-x: auto;
+            overflow-y: hidden;
+            height: 16px;
+            margin-bottom: 0.35rem;
+            scrollbar-width: auto;
+        }
+        .admin-users-top-scroller::-webkit-scrollbar {
+            height: 14px;
+        }
+        .admin-users-top-scroller::-webkit-scrollbar-track {
+            background: #e9ecef;
+        }
+        .admin-users-top-scroller::-webkit-scrollbar-thumb {
+            background-color: #6c757d;
+            border-radius: 7px;
+            border: 3px solid #e9ecef;
+        }
+        .admin-users-top-scroller-inner {
+            height: 1px;
+        }
         .admin-users-table-wrapper::-webkit-scrollbar {
             height: 14px;
             width: 14px;
@@ -936,6 +962,42 @@
                 return document.getElementById('adminUsersTableScroller')
                     || document.querySelector('.admin-users-table-wrapper');
             }
+
+            (function setupTopScroller() {
+                var topScroller = document.getElementById('adminUsersTopScroller');
+                var topScrollerInner = document.getElementById('adminUsersTopScrollerInner');
+                var wrapper = getUsersTableScroller();
+                var table = wrapper ? wrapper.querySelector('table') : null;
+                if (!topScroller || !topScrollerInner || !wrapper || !table) return;
+
+                var syncing = false;
+
+                function syncWidth() {
+                    topScrollerInner.style.width = table.scrollWidth + 'px';
+                }
+
+                function fromTop() {
+                    if (syncing) return;
+                    syncing = true;
+                    wrapper.scrollLeft = topScroller.scrollLeft;
+                    syncing = false;
+                }
+
+                function fromWrapper() {
+                    if (syncing) return;
+                    syncing = true;
+                    topScroller.scrollLeft = wrapper.scrollLeft;
+                    syncing = false;
+                }
+
+                syncWidth();
+                topScroller.addEventListener('scroll', fromTop);
+                wrapper.addEventListener('scroll', fromWrapper);
+                window.addEventListener('resize', syncWidth);
+                if (window.ResizeObserver) {
+                    new ResizeObserver(syncWidth).observe(table);
+                }
+            })();
 
             function fillUsersListScrollFields(form) {
                 if (!form) return 0;

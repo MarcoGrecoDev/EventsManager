@@ -50,7 +50,7 @@
                                 <input id="userFinder"
                                        type="search"
                                        class="form-control"
-                                       placeholder="Trova utente…"
+                                       placeholder="Inserisci utente…"
                                        autocomplete="off"
                                        list="adminUsersFinderSuggestions"
                                        aria-autocomplete="list"

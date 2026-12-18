@@ -32,26 +32,6 @@
                     <div class="card-header admin-users-list-header">
                         <div class="d-flex align-items-center gap-2 admin-users-header-inline">
                             <h5 class="mb-0">Lista Utenti</h5>
-                            <div class="admin-users-actions-box">
-                                <div class="d-flex flex-nowrap gap-2 admin-users-actions-box__row">
-                                    <a href="{{ route('admin.users.logins') }}" class="btn btn-primary btn-sm btn-border-brown">
-                                        <i class="fas fa-sign-in-alt me-1"></i> Ingressi giornalieri
-                                    </a>
-                                    <a href="{{ route('admin.users.index', ['registrations' => 'pending']) }}" class="btn btn-warning btn-sm btn-border-brown text-dark">
-                                        <i class="fas fa-list me-1"></i> Vedi solo in attesa
-                                    </a>
-                                    <a href="{{ route('admin.users.index', ['status' => 'approved']) }}" class="btn btn-success btn-sm btn-border-brown text-white">
-                                        <i class="fas fa-check-circle me-1"></i> Visualizza Attivi
-                                    </a>
-                                    <a href="{{ route('admin.users.index', ['status' => 'suspended']) }}" class="btn btn-danger btn-sm btn-border-brown text-white admin-users-actions-btn--sospesi-width">
-                                        <i class="fas fa-pause-circle me-1"></i> Visualizza sospesi
-                                    </a>
-                                    <a href="{{ route('admin.users.index') }}" class="btn btn-success btn-sm btn-border-brown text-white admin-users-actions-btn--sospesi-width">Vista completa</a>
-                                    <a href="{{ route('home') }}" class="btn btn-secondary btn-sm btn-border-brown admin-users-actions-btn--sospesi-width">
-                                        <i class="fas fa-home"></i> Home
-                                    </a>
-                                </div>
-                            </div>
                             <div class="input-group input-group-sm admin-user-finder">
                                 <label class="visually-hidden" for="userFinderField">Campo</label>
                                 <div class="admin-user-finder-select-wrap">
@@ -79,6 +59,26 @@
                                 <button id="userFinderClear" type="button" class="btn btn-outline-dark" title="Pulisci">
                                     <i class="fas fa-times"></i>
                                 </button>
+                            </div>
+                            <div class="admin-users-actions-box">
+                                <div class="d-flex flex-nowrap gap-2 admin-users-actions-box__row">
+                                    <a href="{{ route('admin.users.logins') }}" class="btn btn-primary btn-sm btn-border-brown">
+                                        <i class="fas fa-sign-in-alt me-1"></i> Ingressi giornalieri
+                                    </a>
+                                    <a href="{{ route('admin.users.index', ['registrations' => 'pending']) }}" class="btn btn-warning btn-sm btn-border-brown text-dark">
+                                        <i class="fas fa-list me-1"></i> Vedi solo in attesa
+                                    </a>
+                                    <a href="{{ route('admin.users.index', ['status' => 'approved']) }}" class="btn btn-success btn-sm btn-border-brown text-white">
+                                        <i class="fas fa-check-circle me-1"></i> Visualizza Attivi
+                                    </a>
+                                    <a href="{{ route('admin.users.index', ['status' => 'suspended']) }}" class="btn btn-danger btn-sm btn-border-brown text-white admin-users-actions-btn--sospesi-width">
+                                        <i class="fas fa-pause-circle me-1"></i> Visualizza sospesi
+                                    </a>
+                                    <a href="{{ route('admin.users.index') }}" class="btn btn-success btn-sm btn-border-brown text-white admin-users-actions-btn--sospesi-width">Vista completa</a>
+                                    <a href="{{ route('home') }}" class="btn btn-secondary btn-sm btn-border-brown admin-users-actions-btn--sospesi-width">
+                                        <i class="fas fa-home"></i> Home
+                                    </a>
+                                </div>
                             </div>
                             <div class="admin-user-stats-grid">
                                 {{-- Riga 1: Attivi + In attesa --}}
@@ -878,6 +878,19 @@
         .admin-users-table-wrapper {
             max-height: calc(100vh - 260px);
             overflow-y: auto;
+            scrollbar-width: auto;
+        }
+        .admin-users-table-wrapper::-webkit-scrollbar {
+            height: 14px;
+            width: 14px;
+        }
+        .admin-users-table-wrapper::-webkit-scrollbar-track {
+            background: #e9ecef;
+        }
+        .admin-users-table-wrapper::-webkit-scrollbar-thumb {
+            background-color: #6c757d;
+            border-radius: 7px;
+            border: 3px solid #e9ecef;
         }
         tr[id^="admin-user-"] {
             scroll-margin-top: 0.75rem;

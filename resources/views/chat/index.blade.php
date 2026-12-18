@@ -522,7 +522,13 @@
                                             @csrf
                                             @method('PUT')
                                             <div class="mb-2">
-                                                <textarea name="content" class="form-control form-control-sm" rows="3" maxlength="1000" required>{{ $message->content }}</textarea>
+                                                @if(auth()->user()->isAdmin())
+                                                    <textarea name="content" id="chat_edit_content_{{ $message->id }}"
+                                                              class="form-control form-control-sm chat-edit-ckeditor-field"
+                                                              rows="6" required>{{ $message->content }}</textarea>
+                                                @else
+                                                    <textarea name="content" class="form-control form-control-sm" rows="3" maxlength="1000" required>{{ $message->content }}</textarea>
+                                                @endif
                                             </div>
                                             <div class="d-flex gap-2">
                                                 <button type="submit" class="btn btn-sm btn-primary">
@@ -915,6 +921,43 @@
                 });
             }
 
+            // Admin: stesso editor ricco (con immagini) usato per scrivere nuovi messaggi,
+            // inizializzato "pigro" solo quando si apre il pannello di modifica di un
+            // messaggio (non a tutti i messaggi insieme, altrimenti sarebbe troppo pesante).
+            var chatCkeditorUploadUrl = @json(route('ckeditor.upload', ['_token' => csrf_token()]));
+            function initChatEditCkEditor(id) {
+                if (typeof CKEDITOR === 'undefined') return;
+                if (CKEDITOR.instances[id]) return;
+                CKEDITOR.replace(id, {
+                    language: 'it',
+                    height: 220,
+                    removePlugins: 'elementspath,image',
+                    extraPlugins: 'justify,image2,autogrow',
+                    autoGrow_minHeight: 220,
+                    autoGrow_maxHeight: 700,
+                    autoGrow_onStartup: true,
+                    resize_dir: 'vertical',
+                    versionCheck: false,
+                    toolbar: [
+                        { name: 'clipboard', items: ['Undo', 'Redo'] },
+                        { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'RemoveFormat'] },
+                        { name: 'paragraph', items: ['NumberedList', 'BulletedList', 'Outdent', 'Indent', 'Blockquote', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+                        { name: 'links', items: ['Link', 'Unlink'] },
+                        { name: 'insert', items: ['Image', 'Table', 'SpecialChar'] },
+                        { name: 'styles', items: ['Format', 'Font', 'FontSize'] },
+                        { name: 'colors', items: ['TextColor', 'BGColor'] },
+                        { name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+                    ],
+                    allowedContent: true,
+                    pasteFilter: null,
+                    pasteFromWordRemoveFontStyles: false,
+                    pasteFromWordRemoveStyles: false,
+                    filebrowserImageUploadUrl: chatCkeditorUploadUrl,
+                    filebrowserUploadUrl: chatCkeditorUploadUrl,
+                    filebrowserUploadMethod: 'form'
+                });
+            }
+
             document.querySelectorAll('.chat-edit-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     const box = this.closest('.chat-message-item');
@@ -923,7 +966,15 @@
                     if (!panel) return;
                     panel.style.display = '';
                     const ta = panel.querySelector('textarea[name="content"]');
-                    if (ta) ta.focus();
+                    if (!ta) return;
+                    if (ta.classList.contains('chat-edit-ckeditor-field')) {
+                        initChatEditCkEditor(ta.id);
+                        setTimeout(function () {
+                            if (CKEDITOR.instances[ta.id]) CKEDITOR.instances[ta.id].focus();
+                        }, 60);
+                    } else {
+                        ta.focus();
+                    }
                 });
             });
 

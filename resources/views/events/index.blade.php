@@ -256,10 +256,47 @@
                 </p>
                 @auth
                     <div class="text-center mt-1">
-                        <a href="{{ route('chat.index') }}" class="btn btn-primary btn-sm home-slideshow-chat-btn">
-                            <i class="fas fa-comments me-1"></i> Entra in chat
-                        </a>
+                        <div class="d-inline-block position-relative">
+                            <div id="chatIncentiveTooltip"
+                                 style="display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:8px; z-index:2000; background:#fff; color:#000; border:2px solid #0d6efd; border-radius:6px; padding:8px 12px; font-size:0.85rem; text-align:center; width:max-content; max-width:260px; box-shadow:0 2px 8px rgba(0,0,0,0.25);">
+                                <i class="fas fa-comments" style="color:#0d6efd;"></i>
+                                Il Salottino ti aspetta: scopri le ultime chiacchiere e unisciti agli amici della community!
+                            </div>
+                            <a href="{{ route('chat.index') }}" id="chatEnterBtn" class="btn btn-primary btn-sm home-slideshow-chat-btn">
+                                <i class="fas fa-comments me-1"></i> Entra in chat
+                            </a>
+                        </div>
                     </div>
+                    <script>
+                        (function () {
+                            var btn = document.getElementById('chatEnterBtn');
+                            var tooltip = document.getElementById('chatIncentiveTooltip');
+                            if (!btn || !tooltip) return;
+                            var hideTimer = null;
+                            var navigating = false;
+
+                            function showTooltip() {
+                                tooltip.style.display = 'block';
+                                if (hideTimer) clearTimeout(hideTimer);
+                                hideTimer = setTimeout(function () {
+                                    tooltip.style.display = 'none';
+                                }, 5000);
+                            }
+
+                            btn.addEventListener('mouseenter', showTooltip);
+
+                            btn.addEventListener('click', function (e) {
+                                if (navigating) return;
+                                e.preventDefault();
+                                var href = btn.getAttribute('href');
+                                showTooltip();
+                                setTimeout(function () {
+                                    navigating = true;
+                                    window.location.href = href;
+                                }, 5000);
+                            });
+                        })();
+                    </script>
                 @endauth
             </div>
         </div>

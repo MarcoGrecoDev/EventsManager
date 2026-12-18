@@ -928,7 +928,21 @@
             function initChatEditCkEditor(id) {
                 if (typeof CKEDITOR === 'undefined') return;
                 if (CKEDITOR.instances[id]) return;
-                CKEDITOR.replace(id, {
+
+                // Se il messaggio finisce proprio con un'immagine (niente testo dopo),
+                // non c'e' un punto dove cliccare per scrivere sotto: aggiunge un rigo
+                // vuoto alla fine solo se non c'e' gia'.
+                var el = document.getElementById(id);
+                if (el) {
+                    var val = el.value || '';
+                    var trimmed = val.replace(/\s+$/, '');
+                    var endsWithEmptyBlock = /<p[^>]*>(\s|&nbsp;|<br\s*\/?>)*<\/p>\s*$/i.test(trimmed);
+                    if (trimmed !== '' && !endsWithEmptyBlock) {
+                        el.value = val + '<p>&nbsp;</p>';
+                    }
+                }
+
+                var editorInstance = CKEDITOR.replace(id, {
                     language: 'it',
                     height: 220,
                     removePlugins: 'elementspath,image',
@@ -955,6 +969,33 @@
                     filebrowserImageUploadUrl: chatCkeditorUploadUrl,
                     filebrowserUploadUrl: chatCkeditorUploadUrl,
                     filebrowserUploadMethod: 'form'
+                });
+
+                // Immagini vecchie/incollate hanno spesso la dimensione scritta come stile
+                // CSS invece che come attributo: lo stile vince sempre sulla visualizzazione,
+                // quindi ridimensionare (dialogo o maniglie) aggiorna l'attributo ma non si
+                // vede nessun cambiamento. Va agganciato sul singolo editor appena creato.
+                editorInstance.on('widgetDefinition', function (ev) {
+                    var def = ev.data;
+                    if (def.name !== 'image') {
+                        return;
+                    }
+                    var originalData = def.data;
+                    def.data = function () {
+                        if (originalData) {
+                            originalData.call(this);
+                        }
+                        var img = this.parts && this.parts.image;
+                        if (!img) {
+                            return;
+                        }
+                        if (this.data.width) {
+                            img.removeStyle('width');
+                        }
+                        if (this.data.height) {
+                            img.removeStyle('height');
+                        }
+                    };
                 });
             }
 

@@ -250,6 +250,11 @@
                              class="home-slideshow__img{{ $idx === 0 ? ' is-active' : '' }}"
                              @if($idx > 0) loading="lazy" @endif>
                     @endforeach
+                    @auth
+                        <a href="{{ route('chat.index') }}" class="home-slideshow-chat-btn" title="Vai al Salottino Chat" aria-label="Vai al Salottino Chat">
+                            <i class="fas fa-comments"></i>
+                        </a>
+                    @endauth
                 </div>
                 <p class="home-slideshow-caption text-center small text-muted mt-2 mb-0 d-none d-md-block">
                     <i class="fas fa-images"></i> Galleria fotografica
@@ -802,6 +807,37 @@
         .home-slideshow__img.is-active {
             opacity: 1;
             z-index: 1;
+        }
+        .home-slideshow-chat-btn {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            z-index: 2;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #0d6efd;
+            color: #fff;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            border: 2px solid #fff;
+            text-decoration: none;
+        }
+        .home-slideshow-chat-btn:hover {
+            background: #0b5ed7;
+            color: #fff;
+        }
+        @media (max-width: 767.98px) {
+            .home-slideshow-chat-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+                right: 6px;
+                bottom: 6px;
+            }
         }
         @media (max-width: 767.98px) {
             /* Immagine principale ridotta mantenendo le proporzioni (bordo compreso):

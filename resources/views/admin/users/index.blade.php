@@ -649,6 +649,7 @@
         }
         .admin-users-page-title {
             font-size: 1.75rem;
+            font-weight: 700;
         }
         @media (max-width: 767.98px) {
             .admin-users-page-title {

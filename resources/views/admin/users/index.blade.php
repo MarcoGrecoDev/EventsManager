@@ -647,6 +647,9 @@
         .admin-users-page-title-icon {
             margin-right: 0.5rem;
         }
+        .admin-users-page-title {
+            font-size: 1.75rem;
+        }
         @media (max-width: 767.98px) {
             .admin-users-page-title {
                 display: inline-flex;

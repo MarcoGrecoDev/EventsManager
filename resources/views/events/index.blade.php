@@ -238,7 +238,7 @@
                     @include('partials.gallery-placeholder-box')
                 </div>
             @endguest
-            <div class="home-slideshow-wrap mb-4 mx-auto" style="max-width:1200px; position: relative;">
+            <div class="home-slideshow-wrap mb-2 mx-auto" style="max-width:1200px; position: relative;">
                 <div class="home-slideshow"
                      id="homeSlideshow"
                      data-interval="5500"
@@ -255,7 +255,7 @@
                     <i class="fas fa-images"></i> Galleria fotografica
                 </p>
                 @auth
-                    <div class="text-center mt-2">
+                    <div class="text-center mt-1">
                         <a href="{{ route('chat.index') }}" class="btn btn-primary btn-sm home-slideshow-chat-btn">
                             <i class="fas fa-comments me-1"></i> Entra in chat
                         </a>
@@ -811,7 +811,9 @@
             z-index: 1;
         }
         .home-slideshow-chat-btn {
-            padding: 0.25rem 1.25rem;
+            padding: 0.1rem 1rem;
+            font-size: 0.8rem;
+            line-height: 1.3;
         }
         @media (max-width: 767.98px) {
             /* Immagine principale ridotta mantenendo le proporzioni (bordo compreso):

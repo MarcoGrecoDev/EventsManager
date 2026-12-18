@@ -736,10 +736,13 @@
         .admin-users-list-header .admin-user-finder .form-select {
             background: #e9ecef !important;
             color: #000 !important;
+            font-weight: 600;
             border: 2px solid #ffc107 !important;
         }
         .admin-users-list-header .admin-user-finder .form-control::placeholder {
-            color: rgba(0, 0, 0, 0.55) !important;
+            color: #000 !important;
+            font-weight: 600;
+            opacity: 1;
         }
         .admin-users-list-header .admin-user-finder .form-select:focus,
         .admin-users-list-header .admin-user-finder .form-control:focus {

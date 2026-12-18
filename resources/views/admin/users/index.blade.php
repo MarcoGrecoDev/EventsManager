@@ -864,7 +864,12 @@
             align-items: stretch;
         }
         .admin-user-finder-select-wrap .form-select {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+            padding-left: 0.5rem;
             padding-right: 2rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
         }
         .admin-user-finder-select-icon {
             position: absolute;

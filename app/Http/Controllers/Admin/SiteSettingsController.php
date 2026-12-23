@@ -24,6 +24,7 @@ class SiteSettingsController extends Controller
             'new_year_banner' => false,
             'epiphany' => false,
             'seasonal_banner' => false,
+            'seasonal_banner_members_only' => true,
         ];
         if (! array_key_exists($featureKey, $defaults)) {
             return redirect()->route('admin.dashboard')->with('error', 'Impostazione non valida.');
@@ -40,6 +41,7 @@ class SiteSettingsController extends Controller
             'new_year_banner' => 'Festone Buon Anno',
             'epiphany' => 'Festone Epifania',
             'seasonal_banner' => 'Banner a scorrimento',
+            'seasonal_banner_members_only' => 'No esterni (banner a scorrimento)',
             default => 'Funzione',
         };
 

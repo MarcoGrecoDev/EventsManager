@@ -505,6 +505,22 @@
                                     </button>
                                 </form>
 
+                                <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'seasonal_banner_members_only']) }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
+                                    @csrf
+                                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                                        <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner_members_only" {{ ($featureSeasonalBannerMembersOnly ?? true) ? 'checked' : '' }}>
+                                        <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner_members_only"
+                                               data-hint="Se acceso, il banner a scorrimento non viene mostrato ai visitatori non registrati, solo agli utenti che hanno effettuato l'accesso.">
+                                            <i class="fas fa-user-slash me-1"></i>No esterni
+                                        </label>
+                                    </div>
+                                    @if(($featureSeasonalBannerMembersOnly ?? true))
+                                        <span class="badge bg-success">ATTIVO</span>
+                                    @else
+                                        <span class="badge bg-secondary">SPENTO</span>
+                                    @endif
+                                </form>
+
                                 {{-- data-bs-focus="false": senza questo Bootstrap "ruba" il focus a pannelli
                                      aperti da CKEditor fuori dal modale (es. il selettore colore). --}}
                                 <div class="modal fade" id="seasonalBannerModal" tabindex="-1" aria-labelledby="seasonalBannerModalLabel" aria-hidden="true" data-bs-focus="false">

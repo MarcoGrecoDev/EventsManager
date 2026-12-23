@@ -499,7 +499,8 @@
                                             <span class="badge bg-secondary">SPENTO</span>
                                         @endif
                                     </div>
-                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal"
+                                            style="padding: 0.1rem 0.5rem; font-size: 0.8rem; line-height: 1.3;">
                                         <i class="fas fa-pen me-1"></i> Inserisci testo
                                     </button>
                                 </form>

@@ -39,7 +39,7 @@ class SiteSettingsController extends Controller
             'santa_sleigh' => 'Slitta di Babbo Natale',
             'new_year_banner' => 'Festone Buon Anno',
             'epiphany' => 'Festone Epifania',
-            'seasonal_banner' => 'Banner stagionale a scorrimento',
+            'seasonal_banner' => 'Banner a scorrimento',
             default => 'Funzione',
         };
 

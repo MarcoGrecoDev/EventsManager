@@ -491,7 +491,7 @@
                                     <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
                                         <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner" {{ ($featureSeasonalBannerEnabled ?? false) ? 'checked' : '' }}>
                                         <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner">
-                                            <i class="fas fa-scroll me-1"></i>Banner stagionale a scorrimento
+                                            <i class="fas fa-scroll me-1"></i>Banner a scorrimento
                                         </label>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
@@ -526,7 +526,7 @@
                                                     ])
                                                     <p class="small text-muted mt-2 mb-0">
                                                         Appare sotto la galleria fotografica in home, solo agli utenti loggati
-                                                        (va comunque acceso con l'interruttore "Banner stagionale a scorrimento").
+                                                        (va comunque acceso con l'interruttore "Banner a scorrimento").
                                                         Per disattivarlo, svuota la casella e premi Salva.
                                                     </p>
                                                 </div>

@@ -516,11 +516,11 @@
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
                                                 </div>
                                                 <div class="modal-body">
-                                                    <textarea id="seasonalBannerMessage" name="message" class="form-control" rows="5"
+                                                    <textarea id="seasonalBannerMessage" name="message" class="form-control" rows="3"
                                                               placeholder="Scrivi qui il testo del banner...">{{ old('message', $seasonalBannerMessage ?? '') }}</textarea>
                                                     @include('partials.ckeditor4-description', [
                                                         'field' => 'seasonalBannerMessage',
-                                                        'height' => 200,
+                                                        'height' => 110,
                                                     ])
                                                     <p class="small text-muted mt-2 mb-0">
                                                         Appare sotto la galleria fotografica in home, solo agli utenti loggati

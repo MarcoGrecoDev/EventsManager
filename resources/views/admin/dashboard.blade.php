@@ -494,32 +494,53 @@
                                             <i class="fas fa-scroll me-1"></i>Banner stagionale a scorrimento
                                         </label>
                                     </div>
-                                    @if(($featureSeasonalBannerEnabled ?? false))
-                                        <span class="badge bg-success">ATTIVO</span>
-                                    @else
-                                        <span class="badge bg-secondary">SPENTO</span>
-                                    @endif
+                                    <div class="d-flex align-items-center gap-2">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal">
+                                            <i class="fas fa-pen me-1"></i> Inserisci testo
+                                        </button>
+                                        @if(($featureSeasonalBannerEnabled ?? false))
+                                            <span class="badge bg-success">ATTIVO</span>
+                                        @else
+                                            <span class="badge bg-secondary">SPENTO</span>
+                                        @endif
+                                    </div>
                                 </form>
 
-                                <div class="border-top pt-2 mt-1">
-                                    <div class="small fw-semibold mb-1">Testo del banner a scorrimento</div>
-                                    <p class="small text-muted mb-2">
-                                        Appare sotto la galleria fotografica in home, solo agli utenti loggati
-                                        (va comunque acceso con l'interruttore qui sopra).
-                                    </p>
-                                    <form method="POST" action="{{ route('admin.site-settings.seasonal-banner') }}">
-                                        @csrf
-                                        <textarea id="seasonalBannerMessage" name="message" class="form-control form-control-sm" rows="3"
-                                                  placeholder="Scrivi qui il testo del banner...">{{ old('message', $seasonalBannerMessage ?? '') }}</textarea>
-                                        @include('partials.ckeditor4-description', [
-                                            'field' => 'seasonalBannerMessage',
-                                            'height' => 160,
-                                        ])
-                                        <button type="submit" class="btn btn-sm btn-primary mt-2">
-                                            <i class="fas fa-save me-1"></i> Salva testo
-                                        </button>
-                                    </form>
+                                {{-- data-bs-focus="false": senza questo Bootstrap "ruba" il focus a pannelli
+                                     aperti da CKEditor fuori dal modale (es. il selettore colore). --}}
+                                <div class="modal fade" id="seasonalBannerModal" tabindex="-1" aria-labelledby="seasonalBannerModalLabel" aria-hidden="true" data-bs-focus="false">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <form method="POST" action="{{ route('admin.site-settings.seasonal-banner') }}">
+                                                @csrf
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="seasonalBannerModalLabel">Testo del banner a scorrimento</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <textarea id="seasonalBannerMessage" name="message" class="form-control" rows="5"
+                                                              placeholder="Scrivi qui il testo del banner...">{{ old('message', $seasonalBannerMessage ?? '') }}</textarea>
+                                                    @include('partials.ckeditor4-description', [
+                                                        'field' => 'seasonalBannerMessage',
+                                                        'height' => 200,
+                                                    ])
+                                                    <p class="small text-muted mt-2 mb-0">
+                                                        Appare sotto la galleria fotografica in home, solo agli utenti loggati
+                                                        (va comunque acceso con l'interruttore "Banner stagionale a scorrimento").
+                                                        Per disattivarlo, svuota la casella e premi Salva.
+                                                    </p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="fas fa-save me-1"></i> Salva testo
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>

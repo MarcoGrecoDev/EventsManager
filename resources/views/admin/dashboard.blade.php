@@ -514,7 +514,7 @@
                                         <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner_external" {{ ($featureSeasonalBannerExternal ?? false) ? 'checked' : '' }}>
                                         <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner_external"
                                                data-hint="Acceso: il banner a scorrimento viene mostrato in piu' anche ai visitatori non registrati.">
-                                            <i class="fas fa-globe me-1"></i>Banner Esterno
+                                            <i class="fas fa-globe me-1"></i>Banner Scorrimento Esterno
                                         </label>
                                     </div>
                                     @if(($featureSeasonalBannerExternal ?? false))

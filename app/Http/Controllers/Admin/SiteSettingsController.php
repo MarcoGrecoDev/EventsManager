@@ -41,7 +41,7 @@ class SiteSettingsController extends Controller
             'new_year_banner' => 'Festone Buon Anno',
             'epiphany' => 'Festone Epifania',
             'seasonal_banner' => 'Banner a scorrimento',
-            'seasonal_banner_external' => 'Banner Esterno',
+            'seasonal_banner_external' => 'Banner Scorrimento Esterno',
             default => 'Funzione',
         };
 

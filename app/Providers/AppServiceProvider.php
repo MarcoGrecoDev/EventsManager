@@ -68,6 +68,8 @@ class AppServiceProvider extends ServiceProvider
             $view->with('featureEpiphanyEnabled', SiteSettings::getBool('feature.epiphany', false));
             $view->with('voteReminderTooltipEnabled', SiteSettings::getBool('feature.vote_reminder_tooltip', true));
             $view->with('voteReminderTooltipDuration', (int) SiteSettings::get('site.vote_reminder_tooltip_duration', 7));
+            $view->with('featureSeasonalBannerEnabled', SiteSettings::getBool('feature.seasonal_banner', false));
+            $view->with('seasonalBannerMessage', (string) SiteSettings::get('site.seasonal_banner_message', ''));
         });
 
         // Festone "Buon Anno": serve direttamente nella vista della home (events.index),
@@ -76,6 +78,10 @@ class AppServiceProvider extends ServiceProvider
             $view->with('featureSantaSleighEnabled', SiteSettings::getBool('feature.santa_sleigh', false));
             $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
             $view->with('featureEpiphanyEnabled', SiteSettings::getBool('feature.epiphany', false));
+            // Banner stagionale a scorrimento: solo utenti loggati, solo se acceso E c'e' un testo.
+            $seasonalBannerEnabled = SiteSettings::getBool('feature.seasonal_banner', false);
+            $seasonalBannerMessage = (string) SiteSettings::get('site.seasonal_banner_message', '');
+            $view->with('seasonalBannerHtml', (Auth::check() && $seasonalBannerEnabled && trim($seasonalBannerMessage) !== '') ? $seasonalBannerMessage : '');
         });
 
         // Contenuti esterni (es. Google Maps iframe).

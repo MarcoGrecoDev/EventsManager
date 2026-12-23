@@ -960,6 +960,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/site-settings/vote-reminder-tooltip', [\App\Http\Controllers\Admin\SiteSettingsController::class, 'updateVoteReminderTooltip'])
         ->name('site-settings.vote-reminder-tooltip');
 
+    Route::post('/site-settings/seasonal-banner', [\App\Http\Controllers\Admin\SiteSettingsController::class, 'updateSeasonalBanner'])
+        ->name('site-settings.seasonal-banner');
+
     Route::get('/common-event/users-search', [\App\Http\Controllers\Admin\CommonEventController::class, 'usersSearch'])
         ->name('common-event.users-search');
 

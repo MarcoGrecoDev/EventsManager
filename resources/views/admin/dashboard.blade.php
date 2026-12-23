@@ -485,6 +485,41 @@
                                         <span class="badge bg-secondary">SPENTO</span>
                                     @endif
                                 </form>
+
+                                <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'seasonal_banner']) }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
+                                    @csrf
+                                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                                        <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner" {{ ($featureSeasonalBannerEnabled ?? false) ? 'checked' : '' }}>
+                                        <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner">
+                                            <i class="fas fa-scroll me-1"></i>Banner stagionale a scorrimento
+                                        </label>
+                                    </div>
+                                    @if(($featureSeasonalBannerEnabled ?? false))
+                                        <span class="badge bg-success">ATTIVO</span>
+                                    @else
+                                        <span class="badge bg-secondary">SPENTO</span>
+                                    @endif
+                                </form>
+
+                                <div class="border-top pt-2 mt-1">
+                                    <div class="small fw-semibold mb-1">Testo del banner a scorrimento</div>
+                                    <p class="small text-muted mb-2">
+                                        Appare sotto la galleria fotografica in home, solo agli utenti loggati
+                                        (va comunque acceso con l'interruttore qui sopra).
+                                    </p>
+                                    <form method="POST" action="{{ route('admin.site-settings.seasonal-banner') }}">
+                                        @csrf
+                                        <textarea id="seasonalBannerMessage" name="message" class="form-control form-control-sm" rows="3"
+                                                  placeholder="Scrivi qui il testo del banner...">{{ old('message', $seasonalBannerMessage ?? '') }}</textarea>
+                                        @include('partials.ckeditor4-description', [
+                                            'field' => 'seasonalBannerMessage',
+                                            'height' => 160,
+                                        ])
+                                        <button type="submit" class="btn btn-sm btn-primary mt-2">
+                                            <i class="fas fa-save me-1"></i> Salva testo
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>

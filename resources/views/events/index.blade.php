@@ -302,6 +302,52 @@
         </div>
     @endif
 
+    @if(!empty($seasonalBannerHtml))
+        <div class="seasonal-banner-wrap mb-4">
+            <div class="seasonal-banner-track">
+                <div class="seasonal-banner-content">{!! $seasonalBannerHtml !!}</div>
+                <div class="seasonal-banner-content" aria-hidden="true">{!! $seasonalBannerHtml !!}</div>
+            </div>
+        </div>
+        <style>
+            .seasonal-banner-wrap {
+                overflow: hidden;
+                white-space: nowrap;
+                background: #fff3cd;
+                border-top: 2px solid #f5c400;
+                border-bottom: 2px solid #f5c400;
+                padding: 0.4rem 0;
+            }
+            .seasonal-banner-track {
+                display: inline-flex;
+                width: max-content;
+                animation: seasonal-banner-scroll 25s linear infinite;
+            }
+            .seasonal-banner-content {
+                display: inline-block;
+                padding-right: 4rem;
+                font-weight: 600;
+            }
+            .seasonal-banner-content p {
+                display: inline;
+                margin: 0;
+            }
+            .seasonal-banner-content img {
+                max-height: 32px;
+                vertical-align: middle;
+            }
+            @keyframes seasonal-banner-scroll {
+                from { transform: translateX(0); }
+                to { transform: translateX(-50%); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .seasonal-banner-track {
+                    animation: none;
+                }
+            }
+        </style>
+    @endif
+
     <div class="container">
         <div class="text-center mb-2">
             <div class="home-events-heading" style="position: relative;">

@@ -23,6 +23,7 @@ class SiteSettingsController extends Controller
             'santa_sleigh' => false,
             'new_year_banner' => false,
             'epiphany' => false,
+            'seasonal_banner' => false,
         ];
         if (! array_key_exists($featureKey, $defaults)) {
             return redirect()->route('admin.dashboard')->with('error', 'Impostazione non valida.');
@@ -38,6 +39,7 @@ class SiteSettingsController extends Controller
             'santa_sleigh' => 'Slitta di Babbo Natale',
             'new_year_banner' => 'Festone Buon Anno',
             'epiphany' => 'Festone Epifania',
+            'seasonal_banner' => 'Banner stagionale a scorrimento',
             default => 'Funzione',
         };
 
@@ -95,5 +97,33 @@ class SiteSettingsController extends Controller
             : 'Messaggio rimosso: non verrà più mostrato.';
 
         return redirect()->route('home')->with('success', $successMessage);
+    }
+
+    /**
+     * Testo del banner stagionale a scorrimento (sotto la galleria fotografica in home,
+     * visibile solo agli utenti loggati). L'attivazione/disattivazione è un interruttore
+     * dedicato (feature.seasonal_banner, vedi toggleFeature), separato dal testo: così si
+     * può preparare il testo in anticipo e attivarlo solo quando serve.
+     */
+    public function updateSeasonalBanner(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'message' => 'nullable|string|max:20000',
+        ]);
+
+        $message = SafeRichText::sanitize((string) ($validated['message'] ?? ''), true);
+
+        // Come l'annuncio di benvenuto: CKEditor "svuotato" spesso lascia un paragrafo
+        // vuoto invece di una stringa vuota, va trattato comunque come vuoto.
+        $hasVisibleContent = trim(preg_replace('/<[^>]+>/', ' ', $message)) !== '' || stripos($message, '<img') !== false;
+        if (!$hasVisibleContent) {
+            $message = '';
+        }
+
+        SiteSettings::set('site.seasonal_banner_message', $message);
+
+        return redirect()
+            ->route('admin.dashboard')
+            ->with('success', $message !== '' ? 'Testo del banner stagionale salvato.' : 'Testo del banner stagionale svuotato.');
     }
 }

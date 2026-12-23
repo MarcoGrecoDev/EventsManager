@@ -493,17 +493,15 @@
                                         <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner">
                                             <i class="fas fa-scroll me-1"></i>Banner a scorrimento
                                         </label>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal">
-                                            <i class="fas fa-pen me-1"></i> Inserisci testo
-                                        </button>
                                         @if(($featureSeasonalBannerEnabled ?? false))
                                             <span class="badge bg-success">ATTIVO</span>
                                         @else
                                             <span class="badge bg-secondary">SPENTO</span>
                                         @endif
                                     </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal">
+                                        <i class="fas fa-pen me-1"></i> Inserisci testo
+                                    </button>
                                 </form>
 
                                 {{-- data-bs-focus="false": senza questo Bootstrap "ruba" il focus a pannelli

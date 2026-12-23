@@ -486,43 +486,43 @@
                                     @endif
                                 </form>
 
-                                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
-                                    <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'seasonal_banner']) }}" class="d-flex align-items-center gap-2 m-0">
-                                        @csrf
+                                <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'seasonal_banner']) }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
+                                    @csrf
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
                                             <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner" {{ ($featureSeasonalBannerEnabled ?? false) ? 'checked' : '' }}>
-                                            <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner">
+                                            <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner"
+                                                   data-hint="Acceso: il banner a scorrimento viene mostrato agli utenti registrati (loggati).">
                                                 <i class="fas fa-scroll me-1"></i>Banner a scorrimento
                                             </label>
-                                            @if(($featureSeasonalBannerEnabled ?? false))
-                                                <span class="badge bg-success">ATTIVO</span>
-                                            @else
-                                                <span class="badge bg-secondary">SPENTO</span>
-                                            @endif
                                         </div>
-                                    </form>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal"
+                                                style="padding: 0.1rem 0.5rem; font-size: 0.8rem; line-height: 1.3;">
+                                            <i class="fas fa-pen me-1"></i> Inserisci testo
+                                        </button>
+                                    </div>
+                                    @if(($featureSeasonalBannerEnabled ?? false))
+                                        <span class="badge bg-success">ATTIVO</span>
+                                    @else
+                                        <span class="badge bg-secondary">SPENTO</span>
+                                    @endif
+                                </form>
 
-                                    <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'seasonal_banner_members_only']) }}" class="d-flex align-items-center gap-2 m-0">
-                                        @csrf
-                                        <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
-                                            <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner_members_only" {{ ($featureSeasonalBannerMembersOnly ?? true) ? 'checked' : '' }}>
-                                            <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner_members_only"
-                                                   data-hint="Se acceso, il banner a scorrimento non viene mostrato ai visitatori non registrati, solo agli utenti che hanno effettuato l'accesso.">
-                                                <i class="fas fa-user-slash me-1"></i>No esterni
-                                            </label>
-                                            @if(($featureSeasonalBannerMembersOnly ?? true))
-                                                <span class="badge bg-success">ATTIVO</span>
-                                            @else
-                                                <span class="badge bg-secondary">SPENTO</span>
-                                            @endif
-                                        </div>
-                                    </form>
-
-                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#seasonalBannerModal"
-                                            style="padding: 0.1rem 0.5rem; font-size: 0.8rem; line-height: 1.3;">
-                                        <i class="fas fa-pen me-1"></i> Inserisci testo
-                                    </button>
-                                </div>
+                                <form method="POST" action="{{ route('admin.site-settings.feature.toggle', ['featureKey' => 'seasonal_banner_external']) }}" class="d-flex align-items-center justify-content-between gap-2 flex-wrap admin-feature-toggle-form">
+                                    @csrf
+                                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                                        <input class="form-check-input admin-feature-toggle-input" type="checkbox" role="switch" id="admin_toggle_seasonal_banner_external" {{ ($featureSeasonalBannerExternal ?? false) ? 'checked' : '' }}>
+                                        <label class="form-check-label fw-semibold" for="admin_toggle_seasonal_banner_external"
+                                               data-hint="Acceso: il banner a scorrimento viene mostrato in piu' anche ai visitatori non registrati.">
+                                            <i class="fas fa-globe me-1"></i>Banner Esterno
+                                        </label>
+                                    </div>
+                                    @if(($featureSeasonalBannerExternal ?? false))
+                                        <span class="badge bg-success">ATTIVO</span>
+                                    @else
+                                        <span class="badge bg-secondary">SPENTO</span>
+                                    @endif
+                                </form>
 
                                 {{-- data-bs-focus="false": senza questo Bootstrap "ruba" il focus a pannelli
                                      aperti da CKEditor fuori dal modale (es. il selettore colore). --}}

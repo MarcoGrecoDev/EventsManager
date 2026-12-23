@@ -69,7 +69,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('voteReminderTooltipEnabled', SiteSettings::getBool('feature.vote_reminder_tooltip', true));
             $view->with('voteReminderTooltipDuration', (int) SiteSettings::get('site.vote_reminder_tooltip_duration', 7));
             $view->with('featureSeasonalBannerEnabled', SiteSettings::getBool('feature.seasonal_banner', false));
-            $view->with('featureSeasonalBannerMembersOnly', SiteSettings::getBool('feature.seasonal_banner_members_only', true));
+            $view->with('featureSeasonalBannerExternal', SiteSettings::getBool('feature.seasonal_banner_external', false));
             $view->with('seasonalBannerMessage', (string) SiteSettings::get('site.seasonal_banner_message', ''));
         });
 
@@ -79,14 +79,14 @@ class AppServiceProvider extends ServiceProvider
             $view->with('featureSantaSleighEnabled', SiteSettings::getBool('feature.santa_sleigh', false));
             $view->with('featureNewYearBannerEnabled', SiteSettings::getBool('feature.new_year_banner', false));
             $view->with('featureEpiphanyEnabled', SiteSettings::getBool('feature.epiphany', false));
-            // Banner a scorrimento: solo se acceso E c'e' un testo; "No esterni" (default si')
-            // lo nasconde in piu' anche ai visitatori non loggati.
+            // Banner a scorrimento: acceso = visibile solo agli utenti registrati (loggati).
+            // "Banner Esterno" (default spento) lo mostra in piu' anche ai visitatori non registrati.
             $seasonalBannerEnabled = SiteSettings::getBool('feature.seasonal_banner', false);
-            $seasonalBannerMembersOnly = SiteSettings::getBool('feature.seasonal_banner_members_only', true);
+            $seasonalBannerExternal = SiteSettings::getBool('feature.seasonal_banner_external', false);
             $seasonalBannerMessage = (string) SiteSettings::get('site.seasonal_banner_message', '');
             $seasonalBannerVisible = $seasonalBannerEnabled
                 && trim($seasonalBannerMessage) !== ''
-                && (!$seasonalBannerMembersOnly || Auth::check());
+                && (Auth::check() || $seasonalBannerExternal);
             $view->with('seasonalBannerHtml', $seasonalBannerVisible ? $seasonalBannerMessage : '');
         });
 
